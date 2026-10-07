@@ -270,3 +270,6 @@
 @media (max-width: 900px) {
   .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
 }
+
+.contact-phone { color: var(--text); font-family: var(--font-mono); font-size: 0.9rem; text-decoration: none; }
+.contact-phone:hover { color: var(--accent); }

@@ -125,7 +125,7 @@ function ProjectCard({ project, onSelect }) {
       <div className="card-body">
         <h3 className="proj-title">{project.title}</h3>
         <p className="proj-subtitle">{project.subtitle}</p>
-        <p className="proj-desc">{project.desc}</p>
+        <ul className="proj-features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
       </div>
 
       <div className="card-bottom">
@@ -168,13 +168,12 @@ export default function Projects() {
     <section id="projects" className="section projects-section" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
-          <span className="label">02 — Selected Work</span>
+          <span className="label">03 — Selected Work</span>
           <h2 className="section-title" style={{ marginTop: '1rem' }}>
             Featured Products &<br /><em>Projects</em>
           </h2>
           <p className="projects-intro">
-            A curated selection of core engineering products — spanning multi-agent automations, 
-            IoT hardware integrations, and bespoke commercial platforms.
+            Three projects from my resume: container diagnostics, developer opportunities, and multi-agent fact verification.
           </p>
         </div>
 
@@ -189,7 +188,7 @@ export default function Projects() {
         </div>
 
         <div className="projects-footer">
-          <button 
+          {otherProjects.length > 0 && <button
             className="btn-ghost" 
             onClick={() => setShowAll(!showAll)}
             data-cursor="hover"
@@ -206,7 +205,7 @@ export default function Projects() {
                 View Project Archive
               </>
             )}
-          </button>
+          </button>}
           
           <a href="https://github.com/abbysallord" target="_blank" rel="noreferrer" className="btn-ghost" data-cursor="hover" style={{ marginLeft: '1rem' }}>
             <FiGithub size={16} />

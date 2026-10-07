@@ -34,12 +34,12 @@ export default function TechStack() {
     <section id="tech" className="section tech-section" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
-          <span className="label">08 — Tech Stack</span>
+          <span className="label">02 — Technical Skills</span>
           <h2 className="section-title" style={{ marginTop: '1rem' }}>
             Systems &<br /><em>Toolkits</em>
           </h2>
           <p className="projects-intro">
-            Categorized stack of technologies I design with. No fluff, just tools I use to build robust software.
+            The languages, frameworks, databases, and tools listed in my resume.
           </p>
         </div>
 

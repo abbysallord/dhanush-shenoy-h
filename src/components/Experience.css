@@ -199,3 +199,5 @@
 @media (max-width: 900px) {
   .exp-layout { grid-template-columns: 1fr; gap: 3rem; }
 }
+
+.edu-entry + .edu-entry { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }

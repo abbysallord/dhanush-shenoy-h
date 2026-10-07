@@ -10,16 +10,10 @@ import { useCursor } from './hooks/useCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Timeline from './components/Timeline';
 import Achievements from './components/Achievements';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
-import Leadership from './components/Leadership';
-import Exploring from './components/Exploring';
 import TechStack from './components/TechStack';
-import Philosophy from './components/Philosophy';
-import Gallery from './components/Gallery';
-import Writing from './components/Writing';
 import Contact from './components/Contact';
 import Now from './components/Now';
 import Resume from './components/Resume';
@@ -108,23 +102,23 @@ export default function App() {
   return (
     <>
       <Helmet>
-        <title>{isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — AI Engineer & Full Stack Developer"}</title>
-        <meta name="description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, AI Engineer & Full Stack Developer detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, an AI Engineer, builder, entrepreneur, and student leader specializing in multi-agent systems and developer infrastructure."} />
-        <meta name="keywords" content="Dhanush Shenoy H, AI Engineer, Full Stack Developer, Multi-Agent Systems, Agentic Infrastructure, Yenepoya, NIAT" />
+        <title>{isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"}</title>
+        <meta name="description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, Software Development Intern detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, a B.Tech CSE (AI) student seeking a Software Development Internship, with full-stack and Agentic AI projects."} />
+        <meta name="keywords" content="Dhanush Shenoy H, Software Development Intern, Full Stack, Agentic AI, YSET" />
         <meta name="author" content="Dhanush Shenoy H" />
         <link rel="canonical" href={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         
         {/* OpenGraph */}
-        <meta property="og:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — AI Engineer & Full Stack Developer"} />
-        <meta property="og:description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, AI Engineer & Full Stack Developer detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, an AI Engineer, builder, entrepreneur, and student leader specializing in multi-agent systems and developer infrastructure."} />
+        <meta property="og:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"} />
+        <meta property="og:description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, Software Development Intern detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, a B.Tech CSE (AI) student seeking a Software Development Internship, with full-stack and Agentic AI projects."} />
         <meta property="og:image" content="/favicon.svg" />
         <meta property="og:url" content={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         <meta property="og:type" content="website" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — AI Engineer & Full Stack Developer"} />
-        <meta name="twitter:description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, AI Engineer & Full Stack Developer detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, an AI Engineer, builder, entrepreneur, and student leader specializing in multi-agent systems and developer infrastructure."} />
+        <meta name="twitter:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"} />
+        <meta name="twitter:description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, Software Development Intern detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, a B.Tech CSE (AI) student seeking a Software Development Internship, with full-stack and Agentic AI projects."} />
         <meta name="twitter:image" content="/favicon.svg" />
 
 
@@ -134,7 +128,7 @@ export default function App() {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Dhanush Shenoy H",
-            "jobTitle": "AI Engineer & Full Stack Developer",
+            "jobTitle": "Software Development Intern",
             "url": "https://www.dshenoyh.in/",
             "alumniOf": {
               "@type": "CollegeOrUniversity",
@@ -142,7 +136,7 @@ export default function App() {
             },
             "sameAs": [
               "https://github.com/abbysallord",
-              "https://drive.google.com/file/d/1O2NmNrT76fyelNoJ_ggRIWKiEDRrP_K-/view?usp=sharing"
+              "https://linkedin.com/in/dhanush-shenoy-h"
             ]
           })}
         </script>
@@ -163,16 +157,10 @@ export default function App() {
           <>
             <Hero />
             <About />
-            <Timeline />
-            <Achievements />
+            <TechStack />
             <Projects />
             <Experience />
-            <Leadership />
-            <Exploring />
-            <TechStack />
-            <Philosophy />
-            <Gallery />
-            <Writing />
+            <Achievements />
             <Contact />
           </>
         )}

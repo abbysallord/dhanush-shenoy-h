@@ -51,20 +51,19 @@ export default function Experience() {
 
           {/* Left — header */}
           <div className="exp-header">
-            <span className="label">03 — Experience</span>
+            <span className="label">04 — Technical Experience</span>
             <h2 className="section-title" style={{ marginTop: '1rem' }}>
-              Where I've<br /><em>worked</em>
+              Technical<br /><em>Experience</em>
             </h2>
             <p className="exp-intro">
-              Each role shaped how I think about software — not just how to build it,
-              but why it matters.
+              Client development, event platforms, and hands-on student mentoring.
             </p>
 
             {/* Education card */}
             <div className="edu-card">
               <span className="label" style={{ marginBottom: '0.75rem', display: 'block' }}>Education</span>
               {EDUCATION.map(({ period, degree, institution, industryPartner, note }) => (
-                <div key={degree}>
+                <div key={degree} className="edu-entry">
                   <span className="edu-period">{period}</span>
                   <h4 className="edu-degree">{degree}</h4>
                   <p className="edu-institution">{institution}</p>

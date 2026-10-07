@@ -427,3 +427,6 @@
     justify-content: center;
   }
 }
+
+.proj-features { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; padding-left: 1.1rem; }
+.proj-features li + li { margin-top: 0.75rem; }

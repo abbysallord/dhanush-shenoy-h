@@ -8,9 +8,9 @@ import { PROFILE } from '../data/portfolioData';
 const NAME_FIRST = PROFILE.name.first;
 const NAME_LAST = PROFILE.name.last;
 const TAGLINE = PROFILE.tagline;
-const SUBTITLE = `${PROFILE.role} — turning complex problems into elegant, performant software.`;
+const SUBTITLE = `${PROFILE.role} | Second-year B.Tech CSE (AI) student. Seeking an internship building reliable, scalable production systems.`;
 const LOCATION = PROFILE.location;
-const STATUS = { text: 'Open to work', active: true };
+const STATUS = { text: 'Seeking an internship', active: true };
 
 
 function SplitText({ text, className, delay = 0 }) {
@@ -137,6 +137,10 @@ export default function Hero() {
           >
             Let's talk
           </a>
+          <a href="#/resume" className="btn-ghost">View Resume</a>
+          <a href={PROFILE.resumeUrl} download className="btn-ghost">Download Resume</a>
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn-ghost">GitHub</a>
+          <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="btn-ghost">LinkedIn</a>
         </div>
 
         {/* Side meta info */}
@@ -147,13 +151,13 @@ export default function Hero() {
           </div>
           <div className="meta-sep" />
           <div className="meta-item">
-            <span className="label">Experience</span>
-            <span className="meta-val">2+ years</span>
+            <span className="label">Focus</span>
+            <span className="meta-val">Agentic AI</span>
           </div>
           <div className="meta-sep" />
           <div className="meta-item">
             <span className="label">Projects</span>
-            <span className="meta-val">15+</span>
+            <span className="meta-val">3 featured</span>
           </div>
         </div>
       </div>
@@ -167,10 +171,10 @@ export default function Hero() {
       {/* Bottom marquee */}
       <div className="hero-marquee">
         <div className="marquee-track">
-          {['Full Stack', 'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'GraphQL', 'Docker', 'AWS', 'REST APIs', 'CI/CD'].map((item, i) => (
+          {['Full Stack', 'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'LangGraph', 'Docker', 'Python', 'REST APIs', 'RAG'].map((item, i) => (
             <span key={i}>{item}<span className="marquee-dot">◆</span></span>
           ))}
-          {['Full Stack', 'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'GraphQL', 'Docker', 'AWS', 'REST APIs', 'CI/CD'].map((item, i) => (
+          {['Full Stack', 'React', 'Node.js', 'PostgreSQL', 'TypeScript', 'LangGraph', 'Docker', 'Python', 'REST APIs', 'RAG'].map((item, i) => (
             <span key={`b${i}`} aria-hidden>{item}<span className="marquee-dot">◆</span></span>
           ))}
         </div>

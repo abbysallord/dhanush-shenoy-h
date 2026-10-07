@@ -70,12 +70,12 @@ export default function Achievements() {
     <section id="achievements" className="section ach-section" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
-          <span className="label">04 — Achievements</span>
+          <span className="label">05 — Certifications & Achievements</span>
           <h2 className="section-title" style={{ marginTop: '1rem' }}>
             Recognitions &<br /><em>Milestones</em>
           </h2>
           <p className="projects-intro">
-            A testament to high performance, continuous learning, and real-world execution.
+            Hackathon results and internship certification from my resume.
           </p>
         </div>
 

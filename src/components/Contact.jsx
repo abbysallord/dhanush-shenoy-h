@@ -8,12 +8,12 @@ import './Contact.css';
 gsap.registerPlugin(ScrollTrigger);
 
 // ── CONFIG ───────────────────────────────────────────────────────
-const EMAIL = 'dshenoyh@gmail.com';
+import { PROFILE } from '../data/portfolioData';
+const EMAIL = PROFILE.email;
 const SOCIAL = [
-  { icon: FiGithub, label: 'GitHub', href: 'https://github.com/abbysallord' },
-  { icon: FiLinkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/dhanush-shenoy-h' },
+  { icon: FiGithub, label: 'GitHub', href: PROFILE.github },
+  { icon: FiLinkedin, label: 'LinkedIn', href: PROFILE.linkedin },
   // { icon: FiTwitter, label: 'Twitter', href: 'https://x.com/dhanushshenoyh' },
-  { icon: FiInstagram, label: 'Instagram', href: 'https://instagram.com/conqueror.core' },
 ];
 // ─────────────────────────────────────────────────────────────────
 
@@ -89,7 +89,7 @@ export default function Contact() {
 
         {/* Big headline */}
         <div className="contact-headline">
-          <span className="label" style={{ display: 'block', marginBottom: '1rem' }}>04 — Contact</span>
+          <span className="label" style={{ display: 'block', marginBottom: '1rem' }}>06 — Contact</span>
           <h2 className="contact-title">
             Let's build<br />something<br /><em>remarkable</em>
           </h2>
@@ -98,11 +98,13 @@ export default function Contact() {
         <div className="contact-grid">
           {/* Form */}
           <div className="contact-form-wrap">
-            {status === 'sent' ? (
+            {!import.meta.env.VITE_FORMSPREE_ENDPOINT ? (
+              <div className="contact-direct"><p>Email me about software development internship opportunities.</p><a href={`mailto:${EMAIL}`} className="btn-primary" style={{ marginTop: '1.5rem' }}>Email me <FiSend size={16} /></a></div>
+            ) : status === 'sent' ? (
               <div className="form-success">
                 <div className="success-icon">✓</div>
                 <h3>Message sent!</h3>
-                <p>I'll get back to you within 24 hours.</p>
+                <p>Thank you for getting in touch.</p>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
@@ -187,11 +189,15 @@ export default function Contact() {
               </div>
             </div>
 
+            <div className="sidebar-block">
+              <span className="label" style={{ display: 'block', marginBottom: '1rem' }}>Phone</span>
+              <a href={`tel:${PROFILE.phone.replace(/\s/g, '')}`} className="contact-phone">{PROFILE.phone}</a>
+            </div>
             <div className="sidebar-block availability">
               <div className="avail-dot" />
               <div>
-                <p className="avail-status">Available for work</p>
-                <p className="avail-note">Open to full-time, contract & freelance</p>
+                <p className="avail-status">Seeking an internship</p>
+                <p className="avail-note">Software Development Internship</p>
               </div>
             </div>
           </div>
