@@ -1,3 +1,4 @@
+import LogoMark from '../components/LogoMark';
 import { useEffect, useState } from 'react';
 import ArticleBody, { BlogImage } from './ArticleBody';
 import { AUTHOR, BLOG_DESCRIPTION, BLOG_TITLE, formatDate, headings, imageUrl, postPath, readingTime, studioOrigins } from './content';
@@ -123,7 +124,7 @@ export default function Blog({ data }) {
   return (
     <div className="blog-shell">
       <a className="blog-skip" href="#blog-main">Skip to content</a>
-      <header className="blog-nav"><a className="blog-logo" href="/" aria-label="Dhanush Shenoy H — portfolio"><span className="blog-logo-mark" aria-hidden="true" /><span className="blog-logo-name">Dhanush Shenoy H</span></a><nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog" aria-current="page">Blog</a><a href="/#/resume">Resume <span aria-hidden="true">↗</span></a><ThemeToggle /></nav></header>
+      <header className="blog-nav"><a className="blog-logo" href="/" aria-label="Dhanush Shenoy H — portfolio"><LogoMark className="blog-logo-mark" /><span className="blog-logo-name">Dhanush Shenoy H</span></a><nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog" aria-current="page">Blog</a><a href="/#/resume">Resume <span aria-hidden="true">↗</span></a><ThemeToggle /></nav></header>
       <main id="blog-main" className="blog-main">
         {kind === 'index' && <Index posts={posts} config={config} />}
         {kind === 'article' && <><Article post={data.post} config={config} />{posts.length > 0 && <section className="blog-related" aria-labelledby="related-heading"><h2 id="related-heading">Keep reading</h2><div className="blog-posts">{posts.map(post => <PostCard key={post._id} post={post} config={config} />)}</div></section>}</>}

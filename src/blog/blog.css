@@ -118,7 +118,7 @@ body { margin: 0; background: var(--blog-bg); color: var(--blog-text); font-fami
 /* Klein system */
 .blog-nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--blog-bg) 88%, transparent); backdrop-filter: blur(12px); padding-block: 18px; }
 .blog-logo { display: inline-flex; align-items: center; gap: 12px; font: 400 18px var(--f-display); letter-spacing: -.01em; }
-.blog-logo-mark { width: 18px; height: 18px; border-radius: 2px; background: var(--klein); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.blog-logo-mark { width: 26px; height: 26px; flex: none; transition: transform .5s cubic-bezier(.22,1,.36,1); }
 .blog-logo:hover .blog-logo-mark { transform: rotate(-8deg) scale(1.08); }
 .blog-nav nav a, .blog-byline, .blog-meta, .blog-tags span, .blog-result-count, .blog-filters button, .blog-back, .blog-toc, .blog-footer, .blog-share, .blog-code figcaption, .blog-theme {
   font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .12em; font-size: 11.5px; }

@@ -1,3 +1,4 @@
+import LogoMark from './LogoMark';
 import { useEffect, useRef, useState } from 'react';
 import { FiCommand } from 'react-icons/fi';
 import { SECTIONS } from '../lib/sections';
@@ -46,7 +47,7 @@ export default function Navbar({ onOpenPalette }) {
     <nav ref={navRef} className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
       <div className="nav-inner">
         <a className="nav-logo" href="#/" aria-label="Dhanush Shenoy H, home">
-          <span className="logo-mark" aria-hidden="true" />
+          <LogoMark />
           <span className="logo-name">Dhanush Shenoy H</span>
         </a>
 
