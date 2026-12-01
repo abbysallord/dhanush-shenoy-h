@@ -1,0 +1,19 @@
+.portrait { position: relative; width: 100%; max-width: 520px; margin-left: auto; }
+.portrait-canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+.portrait-caption {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.portrait-caption span:first-child { color: var(--accent); }
+.portrait-hint { margin-left: auto; opacity: 0; transition: opacity var(--calm); }
+.portrait:hover .portrait-hint { opacity: 1; }
+@media (hover: none) { .portrait-hint { display: none; } }
+.portrait-caption span { white-space: nowrap; }

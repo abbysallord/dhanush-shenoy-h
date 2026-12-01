@@ -1,112 +1,32 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SectionHead from './SectionHead';
+import { EXPERIENCES } from '../data/portfolioData';
 import './Experience.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-// ── CONFIG ───────────────────────────────────────────────────────
-import { EXPERIENCES, EDUCATION } from '../data/portfolioData';
-
-// ─────────────────────────────────────────────────────────────────
-
 export default function Experience() {
-  const sectionRef = useRef(null);
-
-  useGSAP(() => {
-    gsap.fromTo('.exp-item', {
-      opacity: 0,
-      x: -40,
-    }, {
-      opacity: 1,
-      x: 0,
-      duration: 0.9,
-      stagger: 0.15,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.exp-timeline',
-        start: 'top 75%',
-      }
-    });
-
-    // Timeline line draw
-    gsap.fromTo('.timeline-line-fill', {
-      scaleY: 0,
-    }, {
-      scaleY: 1,
-      duration: 1.5,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: '.exp-timeline',
-        start: 'top 75%',
-      }
-    });
-  }, { scope: sectionRef });
-
   return (
-    <section id="experience" className="section exp-section" ref={sectionRef}>
+    <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
-        <div className="exp-layout">
-
-          {/* Left — header */}
-          <div className="exp-header">
-            <span className="label">04 — Technical Experience</span>
-            <h2 className="section-title" style={{ marginTop: '1rem' }}>
-              Technical<br /><em>Experience</em>
-            </h2>
-            <p className="exp-intro">
-              Client development, event platforms, and hands-on student mentoring.
-            </p>
-
-            {/* Education card */}
-            <div className="edu-card">
-              <span className="label" style={{ marginBottom: '0.75rem', display: 'block' }}>Education</span>
-              {EDUCATION.map(({ period, degree, institution, industryPartner, note }) => (
-                <div key={degree} className="edu-entry">
-                  <span className="edu-period">{period}</span>
-                  <h4 className="edu-degree">{degree}</h4>
-                  <p className="edu-institution">{institution}</p>
-                  <p className="edu-institution">{industryPartner}</p>
-                  <p className="edu-note">{note}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right — timeline */}
-          <div className="exp-timeline">
-            <div className="timeline-line">
-              <div className="timeline-line-fill" />
-            </div>
-
-            {EXPERIENCES.map(({ period, role, company, type, desc, highlights }) => (
-              <div key={role} className="exp-item">
-                <div className="exp-dot">
-                  <div className="dot-inner" />
-                </div>
-                <div className="exp-content">
-                  <div className="exp-top">
-                    <span className="exp-period">{period}</span>
-                    <span className="exp-type">{type}</span>
-                  </div>
-                  <h3 className="exp-role">{role}</h3>
-                  <p className="exp-company">{company}</p>
-                  <p className="exp-desc">{desc}</p>
-                  <ul className="exp-highlights">
-                    {highlights.map(h => (
-                      <li key={h}>
-                        <span className="hi-bullet">→</span>
-                        {h}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <SectionHead id="experience" label="Experience" title="Where I work." italic="What I own." />
+        <ol className="log">
+          {EXPERIENCES.map(({ period, role, company, companyNote, type, stack, bullets }) => (
+            <li key={role} className="log-row">
+              <div className="log-when">
+                <p className="meta"><b>{period}</b></p>
+                <p className="meta log-type">{type}</p>
               </div>
-            ))}
-          </div>
-
-        </div>
+              <div className="log-body">
+                <h3 className="log-title">{role}</h3>
+                <p className="log-org">{company}{companyNote && <span> · {companyNote}</span>}</p>
+                <ul className="log-points">
+                  {bullets.map((b) => <li key={b}>{b}</li>)}
+                </ul>
+                <ul className="chip-list log-tags" aria-label="Built with">
+                  {stack.map((t) => <li key={t} className="chip">{t}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

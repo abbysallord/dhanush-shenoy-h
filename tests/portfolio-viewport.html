@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio viewport check</title>
+  </head>
+  <body
+    style="margin: 0; background: #292b26; color: #eee; font: 14px sans-serif"
+  >
+    <div style="padding: 12px; display: flex; gap: 16px; align-items: center">
+      <span>Local viewport check</span
+      ><label
+        >Width
+        <select
+          id="viewport-width"
+          onchange="
+            document.getElementById('portfolio-frame').style.width =
+              this.value + 'px'
+          "
+          style="padding: 8px"
+        >
+          <option value="390">390px</option>
+          <option value="320">320px</option>
+          <option value="768">768px</option>
+          <option value="1024">1024px</option>
+        </select></label
+      >
+    </div>
+    <iframe
+      id="portfolio-frame"
+      title="Portfolio test viewport"
+      src="/"
+      style="
+        display: block;
+        width: 390px;
+        height: calc(100vh - 62px);
+        border: 0;
+        margin: auto;
+      "
+    ></iframe>
+  </body>
+</html>

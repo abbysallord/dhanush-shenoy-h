@@ -2,115 +2,72 @@ import { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
-import Lenis from 'lenis';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-import { useCursor } from './hooks/useCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
-import Achievements from './components/Achievements';
+import TechStack from './components/TechStack';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
-import TechStack from './components/TechStack';
+import Education from './components/Education';
+import Achievements from './components/Achievements';
+import Resume, { ResumeSection } from './components/Resume';
 import Contact from './components/Contact';
 import Now from './components/Now';
-import Resume from './components/Resume';
-
-
-gsap.registerPlugin(ScrollTrigger);
-
-// Initialize Lenis smooth scrolling
-let lenis;
-
-function initLenis() {
-  lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smooth: true,
-  });
-
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-
-  requestAnimationFrame(raf);
-
-  // Connect GSAP ScrollTrigger to Lenis
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-  });
-  gsap.ticker.lagSmoothing(0);
-
-  return lenis;
-}
+import CommandPalette from './components/CommandPalette';
+import SectionRail from './components/SectionRail';
 
 export default function App() {
-  const { dotRef, ringRef } = useCursor();
   const [hash, setHash] = useState(window.location.hash || '#/');
+  const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
-    const l = initLenis();
-    return () => {
-      l.destroy();
-    };
+    const onHash = () => setHash(window.location.hash || '#/');
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
   }, []);
-
-  // Listen to hash routes
-  useEffect(() => {
-    const handleHashChange = () => {
-      setHash(window.location.hash || '#/');
-      
-      // Scroll to top on route change
-      window.scrollTo(0, 0);
-      if (lenis) lenis.scrollTo(0, { immediate: true });
-      
-      // Refresh GSAP ScrollTrigger
-      setTimeout(() => {
-        ScrollTrigger.refresh();
-      }, 100);
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  // Scroll reveal via IntersectionObserver
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    return () => observer.disconnect();
-  }, [hash]); // Re-observe when view changes
 
   const isNowPage = hash === '#/now';
   const isResumePage = hash === '#/resume';
+  const isHome = !isNowPage && !isResumePage;
 
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const id = hash.replace(/^#\/?/, '');
+      const target = isHome && id ? document.getElementById(id) : null;
+      if (target) {
+        target.scrollIntoView({ behavior: 'auto' });
+      } else if (!isHome || hash === '#/' || hash === '#') {
+        window.scrollTo(0, 0);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [hash, isHome]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll('.sec-head, .specimen, .log-row, .ach, .stack-row').forEach((el) => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, [hash]);
 
   return (
     <>
       <Helmet>
         <title>{isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"}</title>
-        <meta name="description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, Software Development Intern detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, a B.Tech CSE (AI) student seeking a Software Development Internship, with full-stack and Agentic AI projects."} />
+        <meta name="description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, Software Development Intern: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
         <meta name="keywords" content="Dhanush Shenoy H, Software Development Intern, Full Stack, Agentic AI, YSET" />
         <meta name="author" content="Dhanush Shenoy H" />
         <link rel="canonical" href={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         
         {/* OpenGraph */}
         <meta property="og:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"} />
-        <meta property="og:description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, Software Development Intern detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, a B.Tech CSE (AI) student seeking a Software Development Internship, with full-stack and Agentic AI projects."} />
+        <meta property="og:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, Software Development Intern: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
         <meta property="og:image" content="/favicon.svg" />
         <meta property="og:url" content={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         <meta property="og:type" content="website" />
@@ -118,7 +75,7 @@ export default function App() {
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"} />
-        <meta name="twitter:description" content={isResumePage ? "Professional resume of Dhanush Shenoy H, Software Development Intern detailing experience, projects, skills, and contact info." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Portfolio of Dhanush Shenoy H, a B.Tech CSE (AI) student seeking a Software Development Internship, with full-stack and Agentic AI projects."} />
+        <meta name="twitter:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, Software Development Intern: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
         <meta name="twitter:image" content="/favicon.svg" />
 
 
@@ -142,13 +99,12 @@ export default function App() {
         </script>
       </Helmet>
 
-      {/* Custom cursor */}
-      <div ref={dotRef} className="cursor-dot" />
-      <div ref={ringRef} className="cursor-ring" />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      {isHome && <SectionRail />}
+      <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
 
-      <Navbar />
-
-      <main style={{ minHeight: '100vh' }}>
+      <main id="main-content" tabIndex={-1}>
         {isNowPage ? (
           <Now />
         ) : isResumePage ? (
@@ -160,12 +116,13 @@ export default function App() {
             <TechStack />
             <Projects />
             <Experience />
+            <Education />
             <Achievements />
+            <ResumeSection />
             <Contact />
           </>
         )}
       </main>
-
 
       <Analytics />
       <SpeedInsights />

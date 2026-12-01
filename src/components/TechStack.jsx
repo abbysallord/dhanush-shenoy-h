@@ -1,63 +1,56 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import {
+  SiJavascript, SiTypescript, SiPython, SiPostgresql, SiReact, SiNextdotjs, SiTailwindcss, SiHtml5, SiCss3,
+  SiNodedotjs, SiExpress, SiAwslambda, SiSupabase, SiMongodb, SiLangchain, SiAmazonwebservices,
+  SiGit, SiGithub, SiDocker, SiLinux, SiVercel, SiOpenapiinitiative,
+} from 'react-icons/si';
+import SectionHead from './SectionHead';
+import { SKILLS_CATEGORIZED } from '../data/portfolioData';
 import './TechStack.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-import { SKILLS_CATEGORIZED as TECH_CATEGORIES } from '../data/portfolioData';
-
-
+const ICONS = {
+  JavaScript: SiJavascript, TypeScript: SiTypescript, Python: SiPython, SQL: SiPostgresql,
+  'React.js': SiReact, 'Next.js': SiNextdotjs, 'Tailwind CSS': SiTailwindcss, HTML5: SiHtml5, CSS3: SiCss3,
+  'Node.js': SiNodedotjs, 'Express.js': SiExpress, 'REST APIs': SiOpenapiinitiative, 'AWS Lambda': SiAwslambda,
+  'PostgreSQL (Supabase)': SiSupabase, MongoDB: SiMongodb,
+  LangChain: SiLangchain, 'Amazon Bedrock AgentCore': SiAmazonwebservices,
+  Git: SiGit, GitHub: SiGithub, Docker: SiDocker, Linux: SiLinux, Vercel: SiVercel,
+};
+const MONO = { LangGraph: 'LG', LangSmith: 'LS', RAG: 'RAG', ChromaDB: 'Ch' };
+const SHORT = { 'PostgreSQL (Supabase)': 'Postgres · Supabase', 'Amazon Bedrock AgentCore': 'Bedrock AgentCore' };
 
 export default function TechStack() {
-  const sectionRef = useRef(null);
-
-  useGSAP(() => {
-    gsap.fromTo('.tech-group', {
-      opacity: 0,
-      y: 30,
-    }, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.tech-grid',
-        start: 'top 80%',
-      }
-    });
-  }, { scope: sectionRef });
-
   return (
-    <section id="tech" className="section tech-section" ref={sectionRef}>
+    <section id="skills" className="section" aria-labelledby="skills-title">
       <div className="container">
-        <div className="section-header">
-          <span className="label">02 — Technical Skills</span>
-          <h2 className="section-title" style={{ marginTop: '1rem' }}>
-            Systems &<br /><em>Toolkits</em>
-          </h2>
-          <p className="projects-intro">
-            The languages, frameworks, databases, and tools listed in my resume.
-          </p>
-        </div>
-
-        <div className="tech-grid">
-          {TECH_CATEGORIES.map((category) => (
-            <div key={category.cat} className="tech-group">
-              <h3 className="tech-cat-title">{category.cat}</h3>
-              <ul className="tech-list">
-                {category.items.map((item) => (
-                  <li key={item} className="tech-item">
-                    <span className="tech-bullet">▸</span>
-                    <span className="tech-name">{item}</span>
-                  </li>
-                ))}
-              </ul>
+        <SectionHead
+          id="skills"
+          label="Skills"
+          title="Tools I use."
+          italic="And can explain."
+          intro="Only what I have used in real projects or at work. Ask me about any of them."
+        />
+        <dl className="stack">
+          {SKILLS_CATEGORIZED.map(({ cat, items }) => (
+            <div key={cat} className="stack-row">
+              <dt className="meta">{cat}</dt>
+              <dd>
+                <ul className="tiles">
+                  {items.map((item) => {
+                    const Icon = ICONS[item];
+                    return (
+                      <li key={item} className="tile" title={item}>
+                        <span className="tile-icon" aria-hidden="true">
+                          {Icon ? <Icon /> : <span className="tile-mono">{MONO[item] ?? item.slice(0, 2)}</span>}
+                        </span>
+                        <span className="tile-name">{SHORT[item] ?? item}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );

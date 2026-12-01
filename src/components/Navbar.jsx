@@ -1,122 +1,96 @@
 import { useEffect, useRef, useState } from 'react';
+import { FiCommand } from 'react-icons/fi';
+import { SECTIONS } from '../lib/sections';
+import { toggleTheme, useTheme } from '../lib/theme';
 import './Navbar.css';
 
-const links = ['About', 'Projects', 'Experience', 'Contact'];
+const PRIMARY = ['about', 'projects', 'experience', 'contact'];
 
-export default function Navbar() {
+export default function Navbar({ onOpenPalette }) {
+  const theme = useTheme();
   const [scrolled, setScrolled] = useState(false);
-  const [active, setActive] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hash, setHash] = useState(window.location.hash || '#/');
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 860px)').matches);
+  const toggleRef = useRef(null);
   const navRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 60);
-
-      // Update active section (only when on home page)
-      if (window.location.hash === '#/' || window.location.hash === '') {
-        const sections = ['about', 'projects', 'experience', 'contact'];
-        for (const id of [...sections].reverse()) {
-          const el = document.getElementById(id);
-          if (el && window.scrollY >= el.offsetTop - 200) {
-            setActive(id);
-            break;
-          }
-        }
-      }
-    };
-
-    const handleHashChange = () => {
-      setHash(window.location.hash || '#/');
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    window.addEventListener('hashchange', handleHashChange);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const media = window.matchMedia('(max-width: 860px)');
+    const onMedia = (e) => { setCompact(e.matches); if (!e.matches) setMenuOpen(false); };
+    media.addEventListener('change', onMedia);
     return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('hashchange', handleHashChange);
+      window.removeEventListener('scroll', onScroll);
+      media.removeEventListener('change', onMedia);
     };
   }, []);
 
-  const scrollTo = (id) => {
-    setMenuOpen(false);
-    const targetId = id.toLowerCase();
-    
-    if (window.location.hash !== '#/' && window.location.hash !== '') {
-      // Direct back to home, then scroll
-      window.location.hash = '#/';
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 150);
-    } else {
-      const el = document.getElementById(targetId);
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') { setMenuOpen(false); toggleRef.current?.focus(); } };
+    const onDown = (e) => { if (!navRef.current?.contains(e.target)) setMenuOpen(false); };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('pointerdown', onDown);
+    };
+  }, [menuOpen]);
 
-  const handleLogoClick = (e) => {
-    e.preventDefault();
-    setMenuOpen(false);
-    if (window.location.hash !== '#/' && window.location.hash !== '') {
-      window.location.hash = '#/';
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
+  const links = compact ? SECTIONS.filter((s) => s.id !== 'resume') : SECTIONS.filter((s) => PRIMARY.includes(s.id));
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
-    <nav ref={navRef} className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+    <nav ref={navRef} className={`navbar ${scrolled ? 'scrolled' : ''}`} aria-label="Main navigation">
       <div className="nav-inner">
-        <a className="nav-logo" onClick={handleLogoClick} data-cursor="hover" href="#/">
-          <span className="logo-bracket">[</span>
-          <span className="logo-name">DS</span>
-          <span className="logo-bracket">]</span>
+        <a className="nav-logo" href="#/" aria-label="Dhanush Shenoy H, home">
+          <span className="logo-mark" aria-hidden="true" />
+          <span className="logo-name">Dhanush Shenoy H</span>
         </a>
 
-        <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
-          {links.map((link, i) => (
-            <li key={link} style={{ '--i': i }}>
-              <button
-                className={active === link.toLowerCase() ? 'active' : ''}
-                onClick={() => scrollTo(link)}
-              >
-                <span className="link-num">0{i + 1}.</span>
-                {link}
-              </button>
+        <ul
+          id="primary-navigation"
+          className={`nav-links ${menuOpen ? 'open' : ''}`}
+          inert={compact && !menuOpen ? '' : undefined}
+        >
+          {links.map((s) => (
+            <li key={s.id}>
+              <a href={`#${s.id}`} onClick={() => setMenuOpen(false)}>
+                <span className="nav-num">{s.num}</span>{s.label}
+              </a>
             </li>
           ))}
-          
-          <li style={{ '--i': links.length }}>
-            <a
-              className={`nav-now-link ${hash === '#/now' ? 'active' : ''}`}
-              href="#/now"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span className="link-num">0{links.length + 1}.</span>
-              Now
-            </a>
-          </li>
-
-          <li>
-            <a
-              className={`nav-cta ${hash === '#/resume' ? 'active' : ''}`}
-              href="#/resume"
-              onClick={() => setMenuOpen(false)}
-            >
-              Resume
-            </a>
-          </li>
+          <li><a href="/blog" onClick={() => setMenuOpen(false)}><span className="nav-num">↗</span>Blog</a></li>
         </ul>
 
-        <button
-          className={`hamburger ${menuOpen ? 'open' : ''}`}
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle menu"
-        >
-          <span /><span /><span />
-        </button>
+        <div className="nav-tools">
+          <button type="button" className="nav-tool nav-palette" onClick={onOpenPalette} aria-label="Open command menu" title="Command menu">
+            {isMac ? <FiCommand size={13} aria-hidden="true" /> : <span aria-hidden="true">Ctrl</span>}
+            <span aria-hidden="true">K</span>
+          </button>
+          <button
+            type="button"
+            className="nav-tool nav-theme"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to daylight theme' : 'Switch to night theme'}
+          >
+            {theme === 'dark' ? 'Daylight' : 'Night'}
+          </button>
+          <a href="#/resume" className="nav-tool nav-resume">Resume</a>
+          <button
+            ref={toggleRef}
+            type="button"
+            className={`hamburger ${menuOpen ? 'open' : ''}`}
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+          >
+            <span /><span />
+          </button>
+        </div>
       </div>
     </nav>
   );

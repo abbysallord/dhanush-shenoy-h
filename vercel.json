@@ -1,0 +1,17 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": {
+    "api/blog.js": {
+      "includeFiles": "{dist/blog.html,dist-server/**}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    { "source": "/blog", "destination": "/api/blog?path=/blog" },
+    { "source": "/blog/:path*", "destination": "/api/blog?path=/blog/:path*" }
+  ],
+  "redirects": [
+    { "source": "/blog.html", "destination": "/blog", "permanent": true }
+  ]
+}

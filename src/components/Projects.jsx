@@ -1,225 +1,83 @@
-import { useRef, useState, useEffect } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FiGithub, FiExternalLink, FiPlus, FiMinus, FiX, FiArrowRight } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiArrowUpRight, FiGithub, FiLock, FiMinus, FiPlus } from 'react-icons/fi';
+import SectionHead from './SectionHead';
+import { PROJECTS, PROFILE } from '../data/portfolioData';
 import './Projects.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const host = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
-import { PROJECTS } from '../data/portfolioData';
-
-function RedirectModal({ project, onClose }) {
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'Enter' && project?.live) {
-        window.open(project.live, '_blank', 'noopener,noreferrer');
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [project, onClose]);
-
-  if (!project) return null;
-
-  const targetUrl = project.live || project.github;
-  const isLive = Boolean(project.live);
-
-  const handleProceed = () => {
-    if (targetUrl) {
-      window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    }
-    onClose();
-  };
-
+function Specimen({ project, index }) {
   return (
-    <div className="redirect-modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
-      <div 
-        className="redirect-modal-container" 
-        onClick={(e) => e.stopPropagation()}
-        style={{ '--project-accent': project.accent || 'var(--accent)' }}
-      >
-        <button className="redirect-modal-close" onClick={onClose} aria-label="Close modal">
-          <FiX size={18} />
-        </button>
-
-        <div className="redirect-modal-eyebrow">
-          <span className="pulse-dot" />
-          <span>OUTBOUND REDIRECT // {project.id}</span>
-        </div>
-
-        <div className="redirect-modal-content">
-          <h3 className="redirect-modal-title">{project.title}</h3>
-          <p className="redirect-modal-subtitle">{project.subtitle}</p>
-          <p className="redirect-modal-desc">{project.desc}</p>
-
-          <div className="redirect-modal-target">
-            <span className="target-label">DESTINATION:</span>
-            <span className="target-url">{targetUrl}</span>
-          </div>
-        </div>
-
-        <div className="redirect-modal-actions">
-          <button className="btn-modal-cancel" onClick={onClose}>
-            Cancel
-          </button>
-          <button className="btn-modal-proceed" onClick={handleProceed}>
-            <span>{isLive ? 'Launch Live App' : 'View GitHub Repo'}</span>
-            <FiArrowRight size={16} />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProjectCard({ project, onSelect }) {
-  const [hovered, setHovered] = useState(false);
-
-  const handleClick = (e) => {
-    // If the click occurred inside an explicit card-link icon, let the anchor handle it
-    if (e.target.closest('.card-link')) {
-      return;
-    }
-    onSelect(project);
-  };
-
-  return (
-    <article
-      className={`project-card ${project.featured ? 'featured' : ''}`}
-      onClick={handleClick}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      data-stagger
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleClick(e);
-        }
-      }}
-    >
-      <div className="card-top">
-        <div className="card-meta">
-          <span className="proj-id">{project.id}</span>
-          <span className="proj-year">{project.year}</span>
-          {project.featured && <span className="proj-badge">Featured</span>}
-        </div>
-        <div className="card-links">
-          {project.github && (
-            <a href={project.github} target="_blank" rel="noreferrer" className="card-link" aria-label="GitHub" data-cursor="hover" onClick={(e) => e.stopPropagation()}>
-              <FiGithub size={16} />
-            </a>
-          )}
+    <article className={`specimen ${index % 2 ? 'flip' : ''}`} aria-labelledby={`proj-${project.id}`}>
+      <div className="spec-copy">
+        <p className="spec-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+        <p className="meta">{project.subtitle}</p>
+        <h3 className="spec-title" id={`proj-${project.id}`}>{project.title}</h3>
+        <p className="spec-problem">{project.problem}</p>
+        <ul className="spec-points">
+          {project.bullets.map((b) => <li key={b}>{b}</li>)}
+        </ul>
+        <ul className="chip-list spec-tags" aria-label="Built with">
+          {project.tags.map((t) => <li key={t} className="chip">{t}</li>)}
+        </ul>
+        <div className="spec-actions">
           {project.live && (
-            <a href={project.live} target="_blank" rel="noreferrer" className="card-link" aria-label="Live" data-cursor="hover" onClick={(e) => e.stopPropagation()}>
-              <FiExternalLink size={16} />
+            <a className="btn btn-solid btn-sm" href={project.live} target="_blank" rel="noreferrer">
+              Live demo <FiArrowUpRight aria-hidden="true" /><span className="sr-only"> of {project.title}</span>
             </a>
+          )}
+          {project.github ? (
+            <a className="btn btn-line btn-sm" href={project.github} target="_blank" rel="noreferrer">
+              <FiGithub aria-hidden="true" /> GitHub<span className="sr-only"> repository of {project.title}</span>
+            </a>
+          ) : (
+            <span className="meta spec-private"><FiLock aria-hidden="true" /> Private repo</span>
           )}
         </div>
       </div>
-
-      <div className="card-body">
-        <h3 className="proj-title">{project.title}</h3>
-        <p className="proj-subtitle">{project.subtitle}</p>
-        <ul className="proj-features">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
-      </div>
-
-      <div className="card-bottom">
-        <div className="proj-tags">
-          {project.tags.map(tag => (
-            <span key={tag} className="proj-tag">{tag}</span>
-          ))}
-        </div>
-      </div>
-
-      {/* Accent border */}
-      <div
-        className="card-accent-line"
-        style={{ '--card-accent': project.accent }}
-      />
-
-      {/* Hover glow */}
-      <div
-        className="card-glow"
-        style={{ '--card-accent': project.accent, opacity: hovered ? 0.08 : 0 }}
-      />
+      <a className="spec-frame" href={project.live || project.github} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+        <span className="frame-bar meta">
+          <span className="frame-dots"><i /><i /><i /></span>
+          <span className="frame-url">{host(project.live || project.github)}</span>
+          <span className="frame-live">Live</span>
+        </span>
+        <img src={project.image} alt="" loading="lazy" width="1200" height="750" />
+      </a>
     </article>
   );
 }
 
 export default function Projects() {
-  const sectionRef = useRef(null);
   const [showAll, setShowAll] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
-
-  const featuredProjects = PROJECTS.filter(p => p.featured);
-  const otherProjects = PROJECTS.filter(p => !p.featured);
-  const displayedProjects = showAll ? [...featuredProjects, ...otherProjects] : featuredProjects;
-
-  useGSAP(() => {
-    ScrollTrigger.refresh();
-  }, [showAll]);
+  const featured = PROJECTS.filter((p) => p.featured);
+  const more = PROJECTS.filter((p) => !p.featured);
+  const list = showAll ? [...featured, ...more] : featured;
 
   return (
-    <section id="projects" className="section projects-section" ref={sectionRef}>
+    <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
-        <div className="section-header">
-          <span className="label">03 — Selected Work</span>
-          <h2 className="section-title" style={{ marginTop: '1rem' }}>
-            Featured Products &<br /><em>Projects</em>
-          </h2>
-          <p className="projects-intro">
-            Three projects from my resume: container diagnostics, developer opportunities, and multi-agent fact verification.
-          </p>
+        <SectionHead
+          id="projects"
+          label="Projects"
+          title="Things I shipped."
+          italic="All of them live."
+          intro="Real users, real downloads, real deployments. Click through and try them."
+        />
+        <div className="specimens">
+          {list.map((p, i) => <Specimen key={p.id} project={p} index={i} />)}
         </div>
-
-        <div className="projects-grid">
-          {displayedProjects.map((project) => (
-            <ProjectCard 
-              key={project.id} 
-              project={project} 
-              onSelect={(p) => setSelectedProject(p)} 
-            />
-          ))}
-        </div>
-
-        <div className="projects-footer">
-          {otherProjects.length > 0 && <button
-            className="btn-ghost" 
-            onClick={() => setShowAll(!showAll)}
-            data-cursor="hover"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', background: 'transparent' }}
-          >
-            {showAll ? (
-              <>
-                <FiMinus size={16} />
-                Collapse Archive
-              </>
-            ) : (
-              <>
-                <FiPlus size={16} />
-                View Project Archive
-              </>
-            )}
-          </button>}
-          
-          <a href="https://github.com/abbysallord" target="_blank" rel="noreferrer" className="btn-ghost" data-cursor="hover" style={{ marginLeft: '1rem' }}>
-            <FiGithub size={16} />
-            GitHub Profile
+        <div className="spec-more">
+          {more.length > 0 && (
+            <button type="button" className="btn btn-line" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
+              {showAll ? <FiMinus aria-hidden="true" /> : <FiPlus aria-hidden="true" />}
+              {showAll ? 'Fewer projects' : `${more.length} more project${more.length > 1 ? 's' : ''}`}
+            </button>
+          )}
+          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-line">
+            <FiGithub aria-hidden="true" /> Everything on GitHub
           </a>
         </div>
       </div>
-
-      {selectedProject && (
-        <RedirectModal 
-          project={selectedProject} 
-          onClose={() => setSelectedProject(null)} 
-        />
-      )}
     </section>
   );
 }

@@ -1,219 +1,137 @@
-import { useRef, useState } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { FiGithub, FiLinkedin, FiTwitter, FiInstagram, FiSend } from 'react-icons/fi';
+import { useState } from 'react';
+import { FiArrowUpRight, FiCheck, FiCopy, FiSend } from 'react-icons/fi';
+import SectionHead from './SectionHead';
+import { useClock } from '../hooks/useClock';
+import { PROFILE } from '../data/portfolioData';
 import './Contact.css';
 
-gsap.registerPlugin(ScrollTrigger);
-
-// ── CONFIG ───────────────────────────────────────────────────────
-import { PROFILE } from '../data/portfolioData';
-const EMAIL = PROFILE.email;
-const SOCIAL = [
-  { icon: FiGithub, label: 'GitHub', href: PROFILE.github },
-  { icon: FiLinkedin, label: 'LinkedIn', href: PROFILE.linkedin },
-  // { icon: FiTwitter, label: 'Twitter', href: 'https://x.com/dhanushshenoyh' },
+const CHANNELS = [
+  { label: 'Phone', value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, '')}` },
+  { label: 'LinkedIn', value: 'in/dhanush-shenoy-h', href: PROFILE.linkedin, external: true },
+  { label: 'GitHub', value: 'abbysallord', href: PROFILE.github, external: true },
 ];
-// ─────────────────────────────────────────────────────────────────
 
 export default function Contact() {
-  const sectionRef = useRef(null);
+  const { time, awake } = useClock();
+  const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle');
+  const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
-  useGSAP(() => {
-    gsap.fromTo('.contact-headline', {
-      opacity: 0,
-      y: 60,
-    }, {
-      opacity: 1,
-      y: 0,
-      duration: 1.1,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.contact-headline',
-        start: 'top 80%',
-      }
-    });
-
-    gsap.fromTo('.contact-form-wrap, .contact-sidebar', {
-      opacity: 0,
-      y: 40,
-    }, {
-      opacity: 1,
-      y: 0,
-      duration: 0.9,
-      stagger: 0.2,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '.contact-grid',
-        start: 'top 75%',
-      }
-    });
-  }, { scope: sectionRef });
-
-  const handleChange = (e) => {
-    setForm(f => ({ ...f, [e.target.name]: e.target.value }));
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      window.location.href = `mailto:${PROFILE.email}`;
+    }
   };
 
-  const handleSubmit = async (e) => {
+  const onChange = (e) => setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const onSubmit = async (e) => {
     e.preventDefault();
     setStatus('sending');
-
     try {
-      const res = await fetch(import.meta.env.VITE_FORMSPREE_ENDPOINT, {
+      const res = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({
-          name: form.name,
-          email: form.email,
-          message: form.message,
-        }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(form),
       });
-
-      if (res.ok) {
-        setStatus('sent');
-        setForm({ name: '', email: '', message: '' });
-      } else {
-        setStatus('error');
-      }
-    } catch (err) {
+      setStatus(res.ok ? 'sent' : 'error');
+      if (res.ok) setForm({ name: '', email: '', message: '' });
+    } catch {
       setStatus('error');
     }
   };
 
   return (
-    <section id="contact" className="section contact-section" ref={sectionRef}>
+    <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container">
-
-        {/* Big headline */}
-        <div className="contact-headline">
-          <span className="label" style={{ display: 'block', marginBottom: '1rem' }}>06 — Contact</span>
-          <h2 className="contact-title">
-            Let's build<br />something<br /><em>remarkable</em>
-          </h2>
-        </div>
+        <SectionHead
+          id="contact"
+          label="Contact"
+          title="Say hi."
+          italic="I reply."
+          intro="Open to SDE and full-stack internships, remote or on-site. Email is the fastest way to reach me."
+        />
 
         <div className="contact-grid">
-          {/* Form */}
-          <div className="contact-form-wrap">
-            {!import.meta.env.VITE_FORMSPREE_ENDPOINT ? (
-              <div className="contact-direct"><p>Email me about software development internship opportunities.</p><a href={`mailto:${EMAIL}`} className="btn-primary" style={{ marginTop: '1.5rem' }}>Email me <FiSend size={16} /></a></div>
-            ) : status === 'sent' ? (
-              <div className="form-success">
-                <div className="success-icon">✓</div>
-                <h3>Message sent!</h3>
-                <p>Thank you for getting in touch.</p>
-              </div>
-            ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
-                <div className="form-group">
-                  <label className="form-label" htmlFor="name">Your name</label>
-                  <input
-                    id="name"
-                    name="name"
-                    type="text"
-                    className="form-input"
-                    placeholder="What do people call you?"
-                    value={form.name}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label" htmlFor="email">Email</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    className="form-input"
-                    placeholder="your@email.com"
-                    value={form.email}
-                    onChange={handleChange}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label" htmlFor="message">Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    className="form-input form-textarea"
-                    placeholder="Tell me about your project, idea, or just say hello..."
-                    value={form.message}
-                    onChange={handleChange}
-                    rows={5}
-                    required
-                  />
-                </div>
-                {status === 'error' && (
-                  <p className="form-error">
-                    Something went wrong. Please try again or email me directly.
-                  </p>
-                )}
-
-                <button type="submit" className="form-submit" disabled={status === 'sending'}>
-                  {status === 'sending' ? (
-                    <span className="sending">Sending<span className="dots">...</span></span>
-                  ) : (
-                    <>
-                      Send message
-                      <FiSend size={16} />
-                    </>
-                  )}
-                </button>
-              </form>
-            )}
-          </div>
-
-          {/* Sidebar */}
-          <div className="contact-sidebar">
-            <div className="sidebar-block">
-              <span className="label" style={{ display: 'block', marginBottom: '1rem' }}>Direct email</span>
-              <a href={`mailto:${EMAIL}`} className="contact-email">
-                {EMAIL}
-              </a>
+          <div className="contact-main">
+            <a className="contact-email" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            <div className="contact-email-actions">
+              <button type="button" className="btn btn-solid btn-sm" onClick={copy}>
+                {copied ? <><FiCheck aria-hidden="true" /> Copied</> : <><FiCopy aria-hidden="true" /> Copy email</>}
+              </button>
+              <a className="btn btn-line btn-sm" href={`mailto:${PROFILE.email}`}><FiSend aria-hidden="true" /> Write an email</a>
+              <span className="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
             </div>
-
-            <div className="sidebar-block">
-              <span className="label" style={{ display: 'block', marginBottom: '1.2rem' }}>Online</span>
-              <div className="social-links">
-                {SOCIAL.map(({ icon: Icon, label, href }) => (
-                  <a key={label} href={href} target="_blank" rel="noreferrer" className="social-link">
-                    <Icon size={18} />
-                    <span>{label}</span>
-                    <span className="social-arrow">↗</span>
+            <ul className="channels">
+              {CHANNELS.map((c) => (
+                <li key={c.label}>
+                  <a href={c.href} {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})}>
+                    <span className="meta">{c.label}</span>
+                    <span className="channel-value">{c.value}</span>
+                    {c.external && <FiArrowUpRight aria-hidden="true" />}
                   </a>
-                ))}
-              </div>
-            </div>
-
-            <div className="sidebar-block">
-              <span className="label" style={{ display: 'block', marginBottom: '1rem' }}>Phone</span>
-              <a href={`tel:${PROFILE.phone.replace(/\s/g, '')}`} className="contact-phone">{PROFILE.phone}</a>
-            </div>
-            <div className="sidebar-block availability">
-              <div className="avail-dot" />
-              <div>
-                <p className="avail-status">Seeking an internship</p>
-                <p className="avail-note">Software Development Internship</p>
-              </div>
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
 
+          {endpoint && (
+            <div className="contact-form-wrap">
+              {status === 'sent' ? (
+                <div className="form-done" role="status">
+                  <p className="form-done-title">Message received.</p>
+                  <p>Thank you. I will get back to you soon.</p>
+                </div>
+              ) : (
+                <form className="contact-form" onSubmit={onSubmit}>
+                  <p className="meta">Or leave a note here</p>
+                  <label className="field">
+                    <span className="meta">Name</span>
+                    <input name="name" autoComplete="name" value={form.name} onChange={onChange} required />
+                  </label>
+                  <label className="field">
+                    <span className="meta">Email</span>
+                    <input name="email" type="email" autoComplete="email" value={form.email} onChange={onChange} required />
+                  </label>
+                  <label className="field">
+                    <span className="meta">Message</span>
+                    <textarea name="message" rows={4} value={form.message} onChange={onChange} required />
+                  </label>
+                  {status === 'error' && <p className="form-error" role="alert">That did not go through. Please email me directly.</p>}
+                  <button type="submit" className="btn btn-line" disabled={status === 'sending'}>
+                    {status === 'sending' ? 'Sending…' : <>Send <FiSend aria-hidden="true" /></>}
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Footer */}
-      <div className="contact-footer">
+      <footer className="footer">
+        <div className="container">
+          <p className="footer-ps">
+            <span className="ps-chip" aria-hidden="true" />
+            <span><span className="meta">P.S.</span> The blue on this page is International Klein Blue. In 1960 Yves Klein
+            registered his own formula, because no blue he could buy was good enough. I build software for the same reason.</span>
+          </p>
+        </div>
         <div className="container footer-inner">
-          <span className="footer-copy">
-            © {new Date().getFullYear()} — Built by DSH
-          </span>
-          <span className="footer-name">Dhanush Shenoy H</span>
+          <p className="meta"><b>{time}</b> IST <span aria-hidden="true">/</span> {awake ? 'Awake' : 'Asleep'} in Mangaluru</p>
+          <ul className="footer-links meta">
+            <li><a href={PROFILE.github} target="_blank" rel="noreferrer">GitHub</a></li>
+            <li><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href={PROFILE.resumeUrl} download>Resume</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="#/now">Now</a></li>
+          </ul>
+          <p className="meta">© {new Date().getFullYear()} Dhanush Shenoy H</p>
         </div>
-      </div>
+      </footer>
     </section>
   );
 }

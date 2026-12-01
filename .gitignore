@@ -4,6 +4,8 @@ node_modules/
 # Build output
 dist/
 dist-ssr/
+dist-server/
+.sanity/
 
 # Environment variables
 .env
@@ -37,3 +39,6 @@ coverage/
 
 # Vite cache
 .vite/
+.vercel
+.env*
+!.env.example

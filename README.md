@@ -1,3 +1,7 @@
+## Blog and writing studio
+
+The portfolio now includes a Sanity-powered blog at `/blog`, with a browser writing studio, draft previews, and server-rendered article pages. See [BLOG_SETUP.md](BLOG_SETUP.md) for setup, publishing, and Vercel deployment. The older portfolio documentation below predates this integration.
+
 <!-- Header Banner -->
 <div>
 

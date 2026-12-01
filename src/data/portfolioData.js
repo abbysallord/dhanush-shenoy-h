@@ -1,18 +1,255 @@
 export const PROFILE = {
-  "name": {
-    "first": "Dhanush",
-    "last": "Shenoy H"
-  },
-  "role": "Software Development Intern",
-  "email": "dshenoyh@gmail.com",
-  "github": "https://github.com/abbysallord",
-  "linkedin": "https://linkedin.com/in/dhanush-shenoy-h",
-  "location": "Mangalore, India",
-  "tagline": "Full-stack engineering & Agentic AI systems",
-  "resumeUrl": "/Dhanush_Shenoy_H_Resume.pdf",
-  "summary": "Second-year B.Tech CSE (AI) student with hands-on experience in full-stack engineering (MERN, Python) and Agentic AI systems (LangGraph, RAG). Shipped two published CLI/npm packages with 2,100+ downloads, secured 2nd place at national hackathons, and selected as an OpenAI Buildathon National Finalist (Top 90 of 75,000 teams). Seeking a Software Development Internship to build reliable, scalable production systems.",
-  "phone": "+91 6360869590"
+  name: { first: 'Dhanush', last: 'Shenoy H' },
+  role: 'Software Development Intern',
+  email: 'dshenoyh@gmail.com',
+  phone: '+91 6360869590',
+  github: 'https://github.com/abbysallord',
+  linkedin: 'https://linkedin.com/in/dhanush-shenoy-h',
+  website: 'https://www.dshenoyh.in',
+  location: 'Mangaluru, India',
+  tagline: 'Full-stack web apps, developer tools & LLM systems',
+  resumeUrl: '/Dhanush_Shenoy_H_Resume.pdf',
+  resumeUpdated: 'December 2026',
+  summary:
+    'Software engineer who ships to real users: Shenoy, an AI assistant people message and call; two developer CLIs with 2,500+ npm downloads; and a clinic website generator at NxtWave. Full-stack TypeScript, Python and LLM systems.',
+  bio: 'I take ideas from first commit to real users. Right now: an AI assistant you can message or call, and a clinic website generator at NxtWave.',
+  about: [
+    'I study CSE (AI) at YSET, work as a software engineer at NxtWave, and run Anvaya, a small studio where I build Shenoy.',
+    'I like the moment an idea meets real users. I measure what I ship, and I would rather send you a live link than a slide.',
+  ],
 };
+
+export const STATS = [
+  { value: '2500', suffix: '+', label: 'npm downloads across my two CLI tools' },
+  { value: '90', suffix: '', label: 'OpenAI Buildathon finalists, from 75,000 teams' },
+  { value: '9.05', suffix: '', label: 'B.Tech CGPA' },
+];
+
+export const SKILLS_CATEGORIZED = [
+  { cat: 'Languages', items: ['JavaScript', 'TypeScript', 'Python', 'SQL'] },
+  { cat: 'Frontend', items: ['React.js', 'Next.js', 'Tailwind CSS', 'HTML5', 'CSS3'] },
+  { cat: 'Backend', items: ['Node.js', 'Express.js', 'REST APIs', 'AWS Lambda'] },
+  { cat: 'Databases', items: ['PostgreSQL (Supabase)', 'MongoDB'] },
+  { cat: 'AI & LLM', items: ['LangGraph', 'LangChain', 'LangSmith', 'RAG', 'ChromaDB', 'Amazon Bedrock AgentCore'] },
+  { cat: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Linux', 'Vercel'] },
+];
+
+export const EXPERIENCES = [
+  {
+    period: 'Sep 2026 – Present',
+    role: 'Software Engineering Intern',
+    company: 'NxtWave Disruptive Technologies Pvt. Ltd.',
+    companyNote: 'MINT Program',
+    type: 'Internship',
+    stack: ['TypeScript', 'React', 'AWS Lambda', 'Amazon Bedrock AgentCore', 'Playwright'],
+    bullets: [
+      'Building an AI website generator for clinics: a clinic\'s profile becomes a multi-page site that staff edit by chat, with version restore.',
+      'Unlike general vibe-coding tools, it starts from verified clinic data, never invents doctors or policies, and checks each version before release.',
+      'Added guardrails and per-site cost tracking; built a benchmark that tests each release in three browsers with Lighthouse and axe.',
+    ],
+  },
+  {
+    period: 'Sep 2026 – Present',
+    role: 'Founder',
+    company: 'Anvaya',
+    companyNote: 'websites, 3D walkthroughs, AI products',
+    type: 'Founder',
+    stack: ['Next.js', 'Three.js', 'Node.js', 'Gemini API'],
+    bullets: [
+      'Started a studio that builds websites and 3D architectural walkthroughs for businesses; designed and built its Next.js and Three.js site.',
+      'Built Shenoy, the studio\'s AI assistant (see Projects). It can build a working website from a single message.',
+      'Own the whole loop: product, design, engineering, deployment and outreach.',
+    ],
+    resumeBullets: [
+      'Started a studio building websites and 3D architectural walkthroughs; built its Next.js and Three.js site.',
+      'Built Shenoy, its AI assistant (see Projects); own product, design, engineering and outreach.',
+    ],
+  },
+];
+
+export const PROJECTS = [
+  {
+    id: '00',
+    title: 'Shenoy',
+    image: '/projects/shenoy.jpg',
+    subtitle: 'An AI assistant you message, or call',
+    problem:
+      'Students live in their DMs, not in productivity apps. So Shenoy lives there too.',
+    bullets: [
+      'Message it on Instagram, WhatsApp or Telegram, or call it: voice calls set reminders and hand tasks back to chat. 26 users.',
+      'Reminders, daily briefs, follow-ups and research reports with checked sources.',
+      'Gemini routing with failover and a Claude fallback; a durable queue cut p95 latency from 192s to 41s at 150 simulated users.',
+    ],
+    tags: ['Node.js', 'Gemini Live', 'Claude API', 'SQLite', 'Vercel'],
+    live: 'https://shenoy.anvaya.agency/',
+    featured: true,
+    accent: '#3b5bdb',
+  },
+  {
+    id: '01',
+    title: 'CheckDk',
+    image: '/projects/checkdk.jpg',
+    subtitle: 'Docker & Kubernetes config validator',
+    problem:
+      'Broken Docker Compose and Kubernetes configs usually fail only at deploy time. CheckDk catches those mistakes before anything runs.',
+    bullets: [
+      'Team project that validates Docker Compose and Kubernetes configs for port conflicts, missing health probes and privilege escalation, with LLM-suggested fixes.',
+      'Built the CLI and its rule-evaluation engine; published to npm (@checkdk/cli, 1,300+ downloads) and PyPI.',
+      'Web app runs on AWS (S3, CloudFront, App Runner, DynamoDB). Entry for the AWS AI for Bharat Hackathon.',
+    ],
+    tags: ['Python', 'TypeScript', 'Node.js', 'AWS'],
+    github: 'https://github.com/radheshpai87/checkDK',
+    live: 'https://checkdk.app/',
+    featured: true,
+    accent: '#c8f542',
+  },
+  {
+    id: '02',
+    title: 'Oppy',
+    image: '/projects/oppy.jpg',
+    subtitle: 'Internship & hackathon finder for the terminal',
+    problem:
+      'Paid internships and prize hackathons are scattered across many sites. Oppy collects them in one place and ranks them against your resume.',
+    bullets: [
+      'Scrapes paid remote internships and prize hackathons from Unstop, Devpost, RemoteOK and We Work Remotely.',
+      'Caches listings in SQLite (WAL mode) and exports a linked Markdown dashboard to any folder or Obsidian vault.',
+      'Scores each listing against your resume; published on npm (@dshenoyh/oppy-cli, 1,250+ downloads) and PyPI.',
+    ],
+    tags: ['Python', 'SQLite', 'Node.js'],
+    github: 'https://github.com/abbysallord/oppy',
+    live: 'https://oppy.dshenoyh.in/',
+    featured: true,
+    accent: '#64c8ff',
+  },
+  {
+    id: '03',
+    title: 'Kestrel',
+    image: '/projects/kestrel.jpg',
+    subtitle: 'Multi-agent research assistant',
+    problem:
+      'Chatbots over internal docs often make up answers. Kestrel checks every claim against the source documents before it replies.',
+    bullets: [
+      'Four-agent LangGraph pipeline (Planner, Retriever, Verifier, Synthesizer) that answers over internal docs with citations.',
+      'The Verifier labels each claim supported, partial, conflicting or unsupported, so out-of-scope questions are declined.',
+      'Evaluation suite with public LangSmith traces; the Streamlit UI shows each agent working live.',
+    ],
+    tags: ['Python', 'LangGraph', 'ChromaDB', 'LangSmith', 'Streamlit'],
+    github: 'https://github.com/abbysallord/kestrel-assistant',
+    live: 'https://kestrel-assistant-qe3zplvancrfomuwrfzrs3.streamlit.app/',
+    liveLabel: 'kestrel-assistant.streamlit.app',
+    featured: false,
+    accent: '#b642f5',
+  },
+];
+
+export const EDUCATION = [
+  {
+    period: 'Aug 2025 – May 2029 (expected)',
+    degree: 'B.Tech, Computer Science & Engineering (AI)',
+    institution: 'Yenepoya School of Engineering & Technology (YSET), Mangaluru',
+    note: 'CGPA: 9.05 / 10',
+  },
+  {
+    period: '2023 – 2025',
+    degree: 'Intermediate (12th)',
+    institution: 'Udupi Jnanasudha PU College',
+    note: 'Percentage: 91%',
+  },
+  {
+    period: 'Completed 2023',
+    degree: 'Secondary School (10th)',
+    institution: 'Little Rock Indian School',
+    note: 'Percentage: 91%',
+  },
+];
+
+export const CERTIFICATIONS = [
+  {
+    title: 'Organising Committee, Code4Change National 24-Hour Hackathon',
+    org: 'Project Sankalp, NSS · Yenepoya (Deemed to be University)',
+    year: '2026',
+    link: '/certificates/code4change-organiser.jpg',
+  },
+  {
+    title: 'Vector Search in Practice: Semantic Search with LLMs',
+    org: 'NIAT Masterclass, NxtWave',
+    year: '2026',
+    link: '/certificates/vector-search-masterclass.jpg',
+  },
+  {
+    title: 'Build to Ship AI Workshop',
+    org: 'NxtWave Institute of Advanced Technologies',
+    year: '2026',
+    link: '/certificates/build-to-ship-ai-workshop.jpg',
+  },
+  {
+    title: 'Generative AI Mastery Workshop',
+    org: 'OpenAI Academy × NxtWave',
+    year: '2025',
+    link: '/certificates/genai-mastery-workshop.jpg',
+  },
+];
+
+export const ACHIEVEMENTS = [
+  {
+    id: '01',
+    title: 'National Finalist, GenAI Buildathon',
+    org: 'OpenAI Academy × NxtWave',
+    year: '2026',
+    desc: 'Top 90 of 75,000 teams; Grand Finale at the India AI Impact Summit pre-summit.',
+    badge: 'Top 90 / 75,000',
+    figure: '90',
+    figureNote: 'of 75,000 teams',
+    link: '/certificates/openai-buildathon-finalist.jpg',
+    accent: '#c8f542',
+  },
+  {
+    id: '02',
+    title: 'Student of the Year',
+    org: 'NIAT GRIT Awards, NxtWave',
+    year: '2026',
+    desc: 'Recognised for technical work, community building and hackathons.',
+    badge: 'Award',
+    figure: '2026',
+    figureNote: 'NIAT annual award',
+    photo: '/achievements/student-of-the-year.jpg',
+    photoAlt: 'Dhanush receiving the Student of the Year award on stage at the NIAT GRIT Awards 2026',
+    accent: '#64c8ff',
+  },
+  {
+    id: '03',
+    title: '2nd Place, Computer Science Track',
+    org: 'Srinathon 2.0, Srinivas Institute of Technology',
+    year: '2025',
+    desc: '24-hour hackathon.',
+    badge: '2nd Place',
+    figure: '2nd',
+    figureNote: 'CS track, 24 hours',
+    link: '/certificates/srinathon-2nd-place.jpg',
+    accent: '#ff9564',
+  },
+];
+
+export const LEADERSHIP = [
+  {
+    role: 'Head, AI/ML Department',
+    org: "YenTech (YSET's tech club)",
+    period: 'Jan 2026 – Present',
+    desc: 'Organised Openloop and Code4Change, two 24-hour national hackathons (160+ developers), and built their sites.',
+  },
+  {
+    role: 'Technical Head',
+    org: 'AWS Student Builder Group, YSET',
+    period: 'Aug 2026 – Present',
+    desc: 'Built TechQuest, a live challenge portal used by 200+ students; ran Git and cloud workshops for 40+.',
+  },
+];
+
+export const STORY_STAGES = [
+  { num: '01', title: 'Education', text: 'Second-year B.Tech CSE (AI) at Yenepoya School of Engineering & Technology, CGPA 9.05.' },
+  { num: '02', title: 'Currently', text: 'Software Engineering Intern at NxtWave, building an AI website generator on AWS.' },
+  { num: '03', title: 'Looking for', text: 'SDE and full-stack internships where I can ship production code.' },
+];
 
 export const MILESTONES = [
   {
@@ -72,221 +309,6 @@ export const MILESTONES = [
   }
 ];
 
-export const EXPERIENCES = [
-  {
-    "period": "September 2026 - Present",
-    "role": "Founder & Lead Developer",
-    "company": "Anvaya",
-    "type": "Technical Experience",
-    "desc": "Architected and delivered client web applications using React, Node.js, and REST APIs, overseeing technical architecture, database schemas, and production cloud deployment.",
-    "highlights": []
-  },
-  {
-    "period": "January 2026 - Present",
-    "role": "Head, AI/ML Department",
-    "company": "YenTech (YSET's tech club)",
-    "type": "Technical Experience",
-    "desc": "Developed event web platforms and automated registration pipelines for Openloop and Code4Change, two 24-hour national hackathons hosting 160+ developers.",
-    "highlights": [
-      "Formulated technical problem statements, automated evaluation rubrics, and judging criteria across AI and full-stack project tracks."
-    ]
-  },
-  {
-    "period": "August 2026 - Present",
-    "role": "Technical Head",
-    "company": "AWS Student Builder Group",
-    "type": "Technical Experience",
-    "desc": "Developed and deployed \"TechQuest\", a real-time web portal for interactive challenge submissions handling 200+ concurrent campus participants.",
-    "highlights": [
-      "Mentored 40+ engineering students on Git workflows, cloud fundamentals, and modern web application development in hands-on workshops."
-    ]
-  }
-];
-
-export const EDUCATION = [
-  {
-    "period": "August 2025 - Expected May 2029",
-    "degree": "B.Tech in Computer Science & Engineering (Artificial Intelligence)",
-    "institution": "Yenepoya School of Engineering & Technology (YSET)",
-    "industryPartner": "",
-    "coursework": [],
-    "note": "CGPA: 9.05"
-  },
-  {
-    "period": "Duration: 2 years",
-    "degree": "Intermediate (12th)",
-    "institution": "Udupi Jananasudha PU College",
-    "industryPartner": "",
-    "coursework": [],
-    "note": "Percentage: 91%"
-  },
-  {
-    "period": "LKG to 10th",
-    "degree": "Secondary (10th)",
-    "institution": "Little Rock Indian School",
-    "industryPartner": "",
-    "coursework": [],
-    "note": "Percentage: 91%"
-  }
-];
-
-export const PROJECTS = [
-  {
-    "id": "01",
-    "title": "CheckDk",
-    "subtitle": "CLI diagnostic tool",
-    "desc": "Built a CLI diagnostic tool that statically analyzes Docker and container cluster configurations before deployment, automatically predicting failures and proposing actionable fixes.",
-    "features": [
-      "Built a CLI diagnostic tool that statically analyzes Docker and container cluster configurations before deployment, automatically predicting failures and proposing actionable fixes.",
-      "Published to PyPI and npm (@checkdk/cli, 1,150+ downloads); engineered CLI argument parsing and rule evaluation engine; selected as an AWS AI for Bharat Hackathon entry."
-    ],
-    "tags": [
-      "Python",
-      "TypeScript"
-    ],
-    "github": "https://github.com/radheshpai87/checkDK",
-    "live": "https://checkdk.app/",
-    "featured": true,
-    "year": "",
-    "accent": "#c8f542",
-    "problem": "",
-    "solution": "Built a CLI diagnostic tool that statically analyzes Docker and container cluster configurations before deployment, automatically predicting failures and proposing actionable fixes.",
-    "impact": "Published to PyPI and npm (@checkdk/cli, 1,150+ downloads); engineered CLI argument parsing and rule evaluation engine; selected as an AWS AI for Bharat Hackathon entry."
-  },
-  {
-    "id": "02",
-    "title": "Oppy",
-    "subtitle": "Developer opportunity aggregator",
-    "desc": "Developed a terminal-based developer opportunity aggregator that programmatically crawls listings across Devpost, Unstop, and We Work Remotely.",
-    "features": [
-      "Developed a terminal-based developer opportunity aggregator that programmatically crawls listings across Devpost, Unstop, and We Work Remotely.",
-      "Implemented skill-matching filters to surface relevant hackathons, internships, and jobs; published as an npm package (@dshenoyh/oppy-cli, 980+ downloads)."
-    ],
-    "tags": [
-      "JavaScript",
-      "Node.js"
-    ],
-    "github": "https://github.com/abbysallord/oppy",
-    "live": "https://oppy.dshenoyh.in/",
-    "featured": true,
-    "year": "",
-    "accent": "#64c8ff",
-    "problem": "",
-    "solution": "Developed a terminal-based developer opportunity aggregator that programmatically crawls listings across Devpost, Unstop, and We Work Remotely.",
-    "impact": "Implemented skill-matching filters to surface relevant hackathons, internships, and jobs; published as an npm package (@dshenoyh/oppy-cli, 980+ downloads)."
-  },
-  {
-    "id": "03",
-    "title": "Kestrel Multi-Agent Assistant",
-    "subtitle": "Fact verification workflow",
-    "desc": "Architected a 4-agent LangGraph workflow (Planner, Retriever, Verifier, Synthesizer) with deterministic state cycles to verify facts and mitigate model hallucinations.",
-    "features": [
-      "Architected a 4-agent LangGraph workflow (Planner, Retriever, Verifier, Synthesizer) with deterministic state cycles to verify facts and mitigate model hallucinations.",
-      "Integrated LangSmith for distributed tracing, run evaluation, and sub-150ms verification benchmarks; deployed Streamlit UI with real-time thought trace streaming."
-    ],
-    "tags": [
-      "Python",
-      "LangGraph",
-      "LangSmith",
-      "ChromaDB"
-    ],
-    "github": "https://github.com/abbysallord/kestrel-assistant",
-    "live": "https://kestrel-assistant-qe3zplvancrfomuwrfzrs3.streamlit.app/",
-    "featured": true,
-    "year": "",
-    "accent": "#b642f5",
-    "problem": "",
-    "solution": "Architected a 4-agent LangGraph workflow (Planner, Retriever, Verifier, Synthesizer) with deterministic state cycles to verify facts and mitigate model hallucinations.",
-    "impact": "Integrated LangSmith for distributed tracing, run evaluation, and sub-150ms verification benchmarks; deployed Streamlit UI with real-time thought trace streaming."
-  }
-];
-
-export const ACHIEVEMENTS = [
-  {
-    "id": "01",
-    "title": "National Finalist - OpenAI Buildathon",
-    "org": "OpenAI × NxtWave",
-    "year": "2026",
-    "desc": "Top 90 of 75,000 teams.",
-    "badge": "Top 90 / 75,000",
-    "accent": "#c8f542"
-  },
-  {
-    "id": "02",
-    "title": "2nd Place - International Hackathon",
-    "org": "Srinivas Institute of Technology",
-    "year": "2025",
-    "desc": "2nd Place at the International Hackathon.",
-    "badge": "2nd Place",
-    "accent": "#ff9564"
-  },
-  {
-    "id": "03",
-    "title": "AI Development Internship Certification",
-    "org": "CodeAlpha",
-    "year": "2024",
-    "desc": "AI Development Internship Certification issued by CodeAlpha.",
-    "badge": "Certification",
-    "accent": "#64c8ff"
-  }
-];
-
-export const LEADERSHIP = [];
-
-export const SKILLS_CATEGORIZED = [
-  {
-    "cat": "Languages",
-    "items": [
-      "JavaScript",
-      "TypeScript",
-      "Python",
-      "SQL"
-    ]
-  },
-  {
-    "cat": "Frontend",
-    "items": [
-      "React.js",
-      "Tailwind CSS",
-      "HTML5",
-      "CSS3",
-      "Shadcn/UI"
-    ]
-  },
-  {
-    "cat": "Backend & Databases",
-    "items": [
-      "Node.js",
-      "Express.js",
-      "REST APIs",
-      "FastAPI",
-      "MongoDB",
-      "SQLite",
-      "PostgreSQL"
-    ]
-  },
-  {
-    "cat": "Tools & Platforms",
-    "items": [
-      "Git",
-      "GitHub",
-      "Docker",
-      "Linux"
-    ]
-  },
-  {
-    "cat": "AI & Agentic Systems",
-    "items": [
-      "LangGraph",
-      "LangChain",
-      "LangSmith",
-      "Multi-Agent Swarms",
-      "RAG",
-      "ChromaDB"
-    ]
-  }
-];
-
 export const EXPLORING = [
   {
     title: 'AI Agents',
@@ -324,40 +346,3 @@ export const EXPLORING = [
     sub: 'Npm/pypi distribution, package maintenance, public forks'
   }
 ];
-
-export const STORY_STAGES = [
-  {
-    "num": "01",
-    "title": "Education",
-    "text": "Second-year B.Tech CSE (AI) student at Yenepoya School of Engineering & Technology (YSET)."
-  },
-  {
-    "num": "02",
-    "title": "Engineering",
-    "text": "Hands-on experience in full-stack engineering (MERN, Python) and Agentic AI systems (LangGraph, RAG)."
-  },
-  {
-    "num": "03",
-    "title": "Internship Focus",
-    "text": "Seeking a Software Development Internship to build reliable, scalable production systems."
-  }
-];
-
-export const STATS = [
-  {
-    "value": "2100",
-    "suffix": "+",
-    "label": "Published Package Downloads"
-  },
-  {
-    "value": "90",
-    "suffix": "",
-    "label": "OpenAI Buildathon Finalist Teams"
-  },
-  {
-    "value": "3",
-    "suffix": "",
-    "label": "Featured Projects"
-  }
-];
-
