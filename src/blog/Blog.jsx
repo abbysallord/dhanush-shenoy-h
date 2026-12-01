@@ -31,8 +31,8 @@ function Index({ posts, config }) {
   return (
     <>
       <header className="blog-intro">
-        <p className="blog-byline">The notebook of {AUTHOR}</p>
-        <h1>{BLOG_TITLE}<span aria-hidden="true">.</span></h1>
+        <p className="blog-byline">Notebook / {AUTHOR}</p>
+        <h1>Notes on <em>building</em><span aria-hidden="true">.</span></h1>
         <p className="blog-deck">{BLOG_DESCRIPTION}</p>
       </header>
       {posts.length > 0 ? <>
@@ -45,7 +45,7 @@ function Index({ posts, config }) {
         <p className="blog-result-count" role="status">{filtered.length} {filtered.length === 1 ? 'article' : 'articles'}{hasFilter ? ' found' : ''}</p>
         {filtered.length ? <div className="blog-posts">{filtered.map((post, index) => <PostCard key={post._id} post={post} config={config} featured={index === 0 && !hasFilter} />)}</div>
           : <div className="blog-empty"><h2>No notes match that search.</h2><p>Try another topic or a shorter search.</p><button type="button" onClick={() => { setSearch(''); setTag('All'); }}>Clear filters</button></div>}
-      </> : <div className="blog-empty blog-first-note"><span className="blog-empty-mark" aria-hidden="true">✳</span><h2>A blank page. A good place to start.</h2><p>The first notes are on their way. Until then, take a look at what I’ve been building.</p><a href="/#projects">Explore my projects <span aria-hidden="true">↗</span></a></div>}
+      </> : <div className="blog-empty blog-first-note"><span className="blog-empty-mark" aria-hidden="true" /><h2>A blank page. A good place to start.</h2><p>The first notes are on their way. Until then, take a look at what I’ve been building.</p><a href="/#projects">Explore my projects <span aria-hidden="true">↗</span></a></div>}
     </>
   );
 }
@@ -109,12 +109,21 @@ function Preview({ config }) {
   return <><div className="blog-preview-banner">Draft preview · Only visible in your writing studio</div>{post ? <Article post={post} config={config} preview /> : <div className="blog-empty"><h1>Your draft preview</h1><p>Open an article’s Preview tab in the writing studio to see it here.</p></div>}</>;
 }
 
+function ThemeToggle() {
+  function toggle() {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  }
+  return <button type="button" className="blog-theme" onClick={toggle} aria-label="Switch colour theme"><span className="blog-theme-dark">Daylight</span><span className="blog-theme-light">Night</span></button>;
+}
+
 export default function Blog({ data }) {
   const { kind, config, posts = [] } = data;
   return (
     <div className="blog-shell">
       <a className="blog-skip" href="#blog-main">Skip to content</a>
-      <header className="blog-nav"><a className="blog-logo" href="/" aria-label="Dhanush Shenoy H — portfolio"><span>[</span> DS <span>]</span></a><nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog" aria-current="page">Blog</a><a href="/#/resume">Resume <span aria-hidden="true">↗</span></a></nav></header>
+      <header className="blog-nav"><a className="blog-logo" href="/" aria-label="Dhanush Shenoy H — portfolio"><span className="blog-logo-mark" aria-hidden="true" /><span className="blog-logo-name">Dhanush Shenoy H</span></a><nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog" aria-current="page">Blog</a><a href="/#/resume">Resume <span aria-hidden="true">↗</span></a><ThemeToggle /></nav></header>
       <main id="blog-main" className="blog-main">
         {kind === 'index' && <Index posts={posts} config={config} />}
         {kind === 'article' && <><Article post={data.post} config={config} />{posts.length > 0 && <section className="blog-related" aria-labelledby="related-heading"><h2 id="related-heading">Keep reading</h2><div className="blog-posts">{posts.map(post => <PostCard key={post._id} post={post} config={config} />)}</div></section>}</>}
@@ -122,7 +131,7 @@ export default function Blog({ data }) {
         {kind === 'notFound' && <div className="blog-empty"><p className="blog-byline">404</p><h1>This note isn’t here.</h1><p>It may have moved or hasn’t been published yet.</p><a href="/blog">Back to all notes</a></div>}
         {kind === 'error' && <div className="blog-empty"><h1>The notebook is temporarily unavailable.</h1><p>Please try again in a moment.</p><a href="/blog">Try again</a></div>}
       </main>
-      <footer className="blog-footer"><a href="/">{AUTHOR}</a><p>Built with curiosity. Written from experience.</p><a href="/blog/feed.xml">RSS feed ↗</a></footer>
+      <footer className="blog-footer"><a href="/">{AUTHOR}</a><p>Written while building.</p><a href="/blog/feed.xml">RSS feed ↗</a></footer>
     </div>
   );
 }
