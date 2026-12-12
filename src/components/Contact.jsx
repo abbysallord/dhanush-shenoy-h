@@ -53,7 +53,7 @@ export default function Contact() {
           label="Contact"
           title="Say hi."
           italic="I reply."
-          intro="Open to SDE and full-stack internships, remote or on-site. Email is the fastest way to reach me."
+          intro="Hire me for fixed-price work: a free 15-minute check of your Supabase access rules, then fixes from $250, done in 48 hours, all in writing. Also open to SDE internships. Email is the fastest way to reach me."
         />
 
         <div className="contact-grid">

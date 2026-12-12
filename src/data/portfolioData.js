@@ -248,7 +248,7 @@ export const LEADERSHIP = [
 export const STORY_STAGES = [
   { num: '01', title: 'Education', text: 'Second-year B.Tech CSE (AI) at Yenepoya School of Engineering & Technology, CGPA 9.05.' },
   { num: '02', title: 'Currently', text: 'Software Engineering Intern at NxtWave, building an AI website generator on AWS.' },
-  { num: '03', title: 'Looking for', text: 'SDE and full-stack internships where I can ship production code.' },
+  { num: '03', title: 'Looking for', text: 'Fixed-price backend and Supabase security fixes, done in writing. Also open to SDE internships.' },
 ];
 
 export const MILESTONES = [

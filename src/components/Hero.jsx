@@ -8,7 +8,7 @@ import './Hero.css';
 const NOW = [
   'building a clinic website generator at NxtWave',
   'shipping Shenoy, an assistant that lives in your DMs',
-  'open to SDE and full-stack internships',
+  'taking fixed-price Supabase and backend fixes',
 ];
 
 function useTyped(lines) {
