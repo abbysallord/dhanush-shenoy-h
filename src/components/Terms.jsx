@@ -38,7 +38,7 @@ export default function Terms() {
             <p>
               Before any work begins, we agree a written scope and a fixed price. Free initial checks
               happen only with your written consent. They are read-only, use two test accounts, and
-              report counts, not contents. Findings stay private between us, and I do not keep your data.
+              report counts, not contents (see a <a href="/sample-report">sample report</a>). Findings stay private between us, and I do not keep your data.
             </p>
           </section>
 
