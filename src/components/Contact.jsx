@@ -53,7 +53,7 @@ export default function Contact() {
           label="Contact"
           title="Say hi."
           italic="I reply."
-          intro="Hire me for fixed-price work: a free 15-minute check of your Supabase access rules, then fixes from $250, done in 48 hours, all in writing. Also open to SDE internships. Email is the fastest way to reach me."
+          intro={<>Hire me for fixed-price work: a free 15-minute check of your Supabase access rules, then fixes from $250, done in 48 hours, all in writing (see <a href="/terms">terms and refunds</a>). Also open to SDE internships. Email is the fastest way to reach me.</>}
         />
 
         <div className="contact-grid">
@@ -127,6 +127,7 @@ export default function Contact() {
             <li><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LinkedIn</a></li>
             <li><a href={PROFILE.resumeUrl} download>Resume</a></li>
             <li><a href="/blog">Blog</a></li>
+            <li><a href="/terms">Terms</a></li>
             <li><a href="#/now">Now</a></li>
           </ul>
           <p className="meta">© {new Date().getFullYear()} Dhanush Shenoy H</p>

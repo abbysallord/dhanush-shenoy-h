@@ -15,6 +15,7 @@ import Achievements from './components/Achievements';
 import Resume, { ResumeSection } from './components/Resume';
 import Contact from './components/Contact';
 import Now from './components/Now';
+import Terms from './components/Terms';
 import CommandPalette from './components/CommandPalette';
 import SectionRail from './components/SectionRail';
 
@@ -23,14 +24,21 @@ export default function App() {
   const [paletteOpen, setPaletteOpen] = useState(false);
 
   useEffect(() => {
-    const onHash = () => setHash(window.location.hash || '#/');
+    const onHash = () => {
+      if (window.location.pathname === '/terms' && window.location.hash) {
+        window.location.replace('/' + window.location.hash);
+        return;
+      }
+      setHash(window.location.hash || '#/');
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const isNowPage = hash === '#/now';
-  const isResumePage = hash === '#/resume';
-  const isHome = !isNowPage && !isResumePage;
+  const isTermsPage = window.location.pathname.replace(/\/$/, '') === '/terms';
+  const isNowPage = !isTermsPage && hash === '#/now';
+  const isResumePage = !isTermsPage && hash === '#/resume';
+  const isHome = !isNowPage && !isResumePage && !isTermsPage;
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -60,23 +68,23 @@ export default function App() {
   return (
     <>
       <Helmet>
-        <title>{isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"}</title>
-        <meta name="description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
+        <title>{isTermsPage ? "Terms & Refund Policy — Dhanush Shenoy H" : isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"}</title>
+        <meta name="description" content={isTermsPage ? "Terms and refund policy for fixed-price software work by Dhanush Shenoy H: scope, payment, refunds, confidentiality and liability." : isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
         <meta name="keywords" content="Dhanush Shenoy H, Software Engineer, Full Stack, Supabase, Agentic AI, YSET" />
         <meta name="author" content="Dhanush Shenoy H" />
-        <link rel="canonical" href={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
+        <link rel="canonical" href={isTermsPage ? "https://www.dshenoyh.in/terms" : isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         
         {/* OpenGraph */}
-        <meta property="og:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"} />
-        <meta property="og:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
+        <meta property="og:title" content={isTermsPage ? "Terms & Refund Policy — Dhanush Shenoy H" : isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"} />
+        <meta property="og:description" content={isTermsPage ? "Terms and refund policy for fixed-price software work by Dhanush Shenoy H: scope, payment, refunds, confidentiality and liability." : isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
         <meta property="og:image" content="https://www.dshenoyh.in/dhanush-shenoy-h.jpg" />
-        <meta property="og:url" content={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
+        <meta property="og:url" content={isTermsPage ? "https://www.dshenoyh.in/terms" : isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         <meta property="og:type" content="website" />
         
         {/* Twitter */}
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"} />
-        <meta name="twitter:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
+        <meta name="twitter:title" content={isTermsPage ? "Terms & Refund Policy — Dhanush Shenoy H" : isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"} />
+        <meta name="twitter:description" content={isTermsPage ? "Terms and refund policy for fixed-price software work by Dhanush Shenoy H: scope, payment, refunds, confidentiality and liability." : isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
         <meta name="twitter:image" content="https://www.dshenoyh.in/dhanush-shenoy-h.jpg" />
 
 
@@ -106,7 +114,9 @@ export default function App() {
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
 
       <main id="main-content" tabIndex={-1}>
-        {isNowPage ? (
+        {isTermsPage ? (
+          <Terms />
+        ) : isNowPage ? (
           <Now />
         ) : isResumePage ? (
           <Resume />
