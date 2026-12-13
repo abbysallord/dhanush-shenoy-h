@@ -5,13 +5,13 @@ import { SECTIONS } from '../lib/sections';
 import { toggleTheme, useTheme } from '../lib/theme';
 import './Navbar.css';
 
-const PRIMARY = ['projects', 'experience', 'about'];
+const PRIMARY = ['projects', 'experience', 'homelab', 'about'];
 
 export default function Navbar({ onOpenPalette }) {
   const theme = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 860px)').matches);
+  const [compact, setCompact] = useState(() => window.matchMedia('(max-width: 1024px)').matches);
   const toggleRef = useRef(null);
   const navRef = useRef(null);
 
@@ -19,7 +19,7 @@ export default function Navbar({ onOpenPalette }) {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    const media = window.matchMedia('(max-width: 860px)');
+    const media = window.matchMedia('(max-width: 1024px)');
     const onMedia = (e) => { setCompact(e.matches); if (!e.matches) setMenuOpen(false); };
     media.addEventListener('change', onMedia);
     return () => {
