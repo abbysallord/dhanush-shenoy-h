@@ -5,7 +5,7 @@ import { SECTIONS } from '../lib/sections';
 import { toggleTheme, useTheme } from '../lib/theme';
 import './Navbar.css';
 
-const PRIMARY = ['about', 'projects', 'experience', 'contact'];
+const PRIMARY = ['projects', 'experience', 'about'];
 
 export default function Navbar({ onOpenPalette }) {
   const theme = useTheme();
@@ -40,7 +40,7 @@ export default function Navbar({ onOpenPalette }) {
     };
   }, [menuOpen]);
 
-  const links = compact ? SECTIONS.filter((s) => s.id !== 'resume') : SECTIONS.filter((s) => PRIMARY.includes(s.id));
+  const links = compact ? SECTIONS : SECTIONS.filter((s) => PRIMARY.includes(s.id));
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
@@ -63,6 +63,7 @@ export default function Navbar({ onOpenPalette }) {
               </a>
             </li>
           ))}
+          {!compact && <li><a href="#contact"><span className="nav-num" aria-hidden="true">→</span>Contact</a></li>}
           <li><a href="/blog" onClick={() => setMenuOpen(false)}><span className="nav-num">↗</span>Blog</a></li>
         </ul>
 

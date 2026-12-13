@@ -7,7 +7,7 @@ const SPEC = [
   ['Studying', 'B.Tech CSE (AI), YSET · CGPA 9.05'],
   ['Working', 'Software Engineering Intern, NxtWave'],
   ['Building', 'Shenoy, at my studio Anvaya'],
-  ['Open to', 'Ambitious teams, hard problems, and studio work through Anvaya'],
+  ['Open to', 'SDE internships, and fixed-price backend and Supabase security fixes'],
 ];
 
 export default function About() {

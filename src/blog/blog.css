@@ -46,7 +46,7 @@ body { margin: 0; background: var(--blog-bg); color: var(--blog-text); font-fami
 .blog-tags { display: flex; flex-wrap: wrap; gap: 10px; }
 .blog-tags span { color: var(--blog-accent); font-size: 12px; line-height: 1.5; }
 .blog-featured { grid-column: 1 / -1; padding: 36px 0 44px; display: flex; gap: 44px; align-items: center; }
-.blog-featured .blog-card-image { flex: 1 1 55%; margin: 0; }
+.blog-featured .blog-card-image { flex: 1 1 55%; margin: 0; aspect-ratio: 1200 / 630; }
 .blog-featured .blog-card-copy { flex: 1 1 45%; }
 .blog-featured h2 { font-size: clamp(28px, 3vw, 38px); }
 .blog-featured:not(:has(.blog-card-image)) .blog-card-copy { max-width: 780px; }

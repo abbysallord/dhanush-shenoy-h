@@ -55,7 +55,7 @@ li { margin-bottom: 0.5pt; padding-left: 1pt; }
 </style></head><body>
 <header>
   <h1>${esc(PROFILE.name.first.toUpperCase())} ${esc(PROFILE.name.last.toUpperCase())}</h1>
-  <div class="title">${esc(PROFILE.role)}</div>
+  <div class="title">${esc(PROFILE.resumeRole)}</div>
   <div class="contact">${contact}</div>
 </header>
 ${section('Professional Summary', `<p class="summary">${esc(PROFILE.summary)}</p>`)}

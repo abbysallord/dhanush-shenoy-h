@@ -14,7 +14,7 @@
   --surface-2: var(--ink-3);
   --text: var(--bone);
   --text-muted: rgba(236, 229, 216, 0.68);
-  --text-faint: rgba(236, 229, 216, 0.5);
+  --text-faint: rgba(236, 229, 216, 0.56);
   --line: rgba(236, 229, 216, 0.12);
   --line-strong: rgba(236, 229, 216, 0.24);
   --border: var(--line);
@@ -48,7 +48,7 @@
   --surface-2: #e6dfd1;
   --text: var(--ink);
   --text-muted: rgba(16, 15, 13, 0.72);
-  --text-faint: rgba(16, 15, 13, 0.56);
+  --text-faint: rgba(16, 15, 13, 0.62);
   --line: rgba(16, 15, 13, 0.13);
   --line-strong: rgba(16, 15, 13, 0.28);
   --signal: var(--klein);

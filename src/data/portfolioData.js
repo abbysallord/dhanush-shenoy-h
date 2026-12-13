@@ -1,6 +1,7 @@
 export const PROFILE = {
   name: { first: 'Dhanush', last: 'Shenoy H' },
-  role: 'Software Development Intern',
+  role: 'Software Engineer & Independent Builder',
+  resumeRole: 'Software Engineer',
   email: 'dshenoyh@gmail.com',
   phone: '+91 6360869590',
   github: 'https://github.com/abbysallord',
@@ -20,9 +21,9 @@ export const PROFILE = {
 };
 
 export const STATS = [
-  { value: '2500', suffix: '+', label: 'npm downloads across my two CLI tools' },
-  { value: '90', suffix: '', label: 'OpenAI Buildathon finalists, from 75,000 teams' },
-  { value: '9.05', suffix: '', label: 'B.Tech CGPA' },
+  { value: '2,500+', label: 'npm downloads across two CLIs' },
+  { value: '26', label: 'people using Shenoy' },
+  { value: 'Top 90', label: 'of 75,000 teams, OpenAI Buildathon' },
 ];
 
 export const SKILLS_CATEGORIZED = [
@@ -44,7 +45,7 @@ export const EXPERIENCES = [
     stack: ['TypeScript', 'React', 'AWS Lambda', 'Amazon Bedrock AgentCore', 'Playwright'],
     bullets: [
       'Building an AI website generator for clinics: a clinic\'s profile becomes a multi-page site that staff edit by chat, with version restore.',
-      'Unlike general vibe-coding tools, it starts from verified clinic data, never invents doctors or policies, and checks each version before release.',
+      'Unlike general vibe-coding tools, it builds only from the clinic\'s verified profile data and checks each version before release.',
       'Added guardrails and per-site cost tracking; built a benchmark that tests each release in three browsers with Lighthouse and axe.',
     ],
   },

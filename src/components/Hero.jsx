@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { FiArrowDown, FiDownload } from 'react-icons/fi';
 import Portrait from './Portrait';
 import { useClock } from '../hooks/useClock';
-import { PROFILE } from '../data/portfolioData';
+import { PROFILE, STATS } from '../data/portfolioData';
 import './Hero.css';
 
 const NOW = [
@@ -64,6 +64,9 @@ export default function Hero() {
             <p className="hero-bio">
               {PROFILE.bio}
             </p>
+            <ul className="hero-proof meta" aria-label="Track record">
+              {STATS.map((s) => <li key={s.label}><b>{s.value}</b> {s.label}</li>)}
+            </ul>
             <div className="hero-actions">
               <a href="#projects" className="btn btn-solid">View projects <FiArrowDown aria-hidden="true" /></a>
               <a href={PROFILE.resumeUrl} download className="btn btn-line">Resume <FiDownload aria-hidden="true" /></a>

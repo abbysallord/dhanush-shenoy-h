@@ -1,10 +1,10 @@
 export const SECTIONS = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
   { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
   { id: 'achievements', label: 'Achievements' },
+  { id: 'education', label: 'Education' },
   { id: 'resume', label: 'Resume' },
   { id: 'contact', label: 'Contact' },
 ].map((s, i) => ({ ...s, num: String(i + 1).padStart(2, '0') }));

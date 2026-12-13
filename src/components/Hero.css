@@ -58,6 +58,13 @@
   line-height: 1.5;
   color: var(--text-muted);
 }
+.hero-proof {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.5rem;
+}
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
 .hero-links {
   list-style: none;

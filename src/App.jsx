@@ -59,24 +59,24 @@ export default function App() {
   return (
     <>
       <Helmet>
-        <title>{isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"}</title>
-        <meta name="description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, Software Development Intern: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
-        <meta name="keywords" content="Dhanush Shenoy H, Software Development Intern, Full Stack, Agentic AI, YSET" />
+        <title>{isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"}</title>
+        <meta name="description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
+        <meta name="keywords" content="Dhanush Shenoy H, Software Engineer, Full Stack, Supabase, Agentic AI, YSET" />
         <meta name="author" content="Dhanush Shenoy H" />
         <link rel="canonical" href={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         
         {/* OpenGraph */}
-        <meta property="og:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"} />
-        <meta property="og:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, Software Development Intern: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
-        <meta property="og:image" content="/favicon.svg" />
+        <meta property="og:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"} />
+        <meta property="og:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
+        <meta property="og:image" content="https://www.dshenoyh.in/dhanush-shenoy-h.jpg" />
         <meta property="og:url" content={isResumePage ? "https://www.dshenoyh.in/#/resume" : isNowPage ? "https://www.dshenoyh.in/#/now" : "https://www.dshenoyh.in/"} />
         <meta property="og:type" content="website" />
         
         {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Development Intern"} />
-        <meta name="twitter:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, Software Development Intern: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
-        <meta name="twitter:image" content="/favicon.svg" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={isResumePage ? "Resume — Dhanush Shenoy H" : isNowPage ? "Now — Dhanush Shenoy H" : "Dhanush Shenoy H — Software Engineer & Independent Builder"} />
+        <meta name="twitter:description" content={isResumePage ? "One-page resume of Dhanush Shenoy H, software engineer and B.Tech CSE (AI) student: experience, projects, skills, education and contact details." : isNowPage ? "What Dhanush Shenoy H is building, learning, and reading right now." : "Dhanush Shenoy H, B.Tech CSE (AI) student and Software Engineering Intern at NxtWave, building full-stack web apps, developer tools and LLM systems."} />
+        <meta name="twitter:image" content="https://www.dshenoyh.in/dhanush-shenoy-h.jpg" />
 
 
         {/* Structured Data */}
@@ -85,7 +85,7 @@ export default function App() {
             "@context": "https://schema.org",
             "@type": "Person",
             "name": "Dhanush Shenoy H",
-            "jobTitle": "Software Development Intern",
+            "jobTitle": "Software Engineering Intern",
             "url": "https://www.dshenoyh.in/",
             "alumniOf": {
               "@type": "CollegeOrUniversity",
@@ -112,12 +112,12 @@ export default function App() {
         ) : (
           <>
             <Hero />
-            <About />
-            <TechStack />
             <Projects />
             <Experience />
-            <Education />
+            <About />
+            <TechStack />
             <Achievements />
+            <Education />
             <ResumeSection />
             <Contact />
           </>
