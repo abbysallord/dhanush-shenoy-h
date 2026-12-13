@@ -347,3 +347,23 @@ export const EXPLORING = [
     sub: 'Npm/pypi distribution, package maintenance, public forks'
   }
 ];
+
+export const HOMELAB = {
+  hardware: [
+    { k: 'CPU', v: 'Intel Pentium G3220', note: '2 cores at 3.0 GHz, a 2013 Haswell desktop chip' },
+    { k: 'Memory', v: '8 GB', note: 'plus 8 GB compressed zram swap' },
+    { k: 'Storage', v: '2 SSDs + 1 TB HDD', note: 'system on SSD, cold backups on the HDD' },
+    { k: 'OS', v: 'Fedora Linux', note: 'SELinux enforcing, automatic security updates' },
+    { k: 'Network', v: 'No open inbound ports', note: 'public traffic arrives through outbound-only tunnels; admin over a private mesh VPN, SSH keys only' },
+  ],
+  workloads: [
+    { kind: 'Production', title: 'AI assistant backend', desc: 'The server behind Shenoy: 26 users message and call it. Hourly database snapshots, each integrity-checked before it is kept.' },
+    { kind: 'Production', title: 'WhatsApp business agent', desc: 'An AI agent that answers customers on WhatsApp for Anvaya.' },
+    { kind: 'Personal', title: 'Voice assistant', desc: 'Speech-to-text and text-to-speech run locally on the 2-core CPU, no cloud audio.' },
+    { kind: 'Research', title: 'Public-records crawler', desc: 'A multi-day crawl for a research project, throttled to 1 request per second and capped at 30% CPU so production never notices.' },
+    { kind: 'Research', title: '3D urban research API', desc: 'Backend for a 3D city research globe built on open building data.' },
+    { kind: 'Automation', title: 'Scheduled jobs', desc: 'Market alerts, inbox and lead watchers, backups. Results land on my phone as push notifications.' },
+    { kind: 'Self-hosted', title: 'Password vault, file sharing, sync', desc: 'Containers I would otherwise pay a subscription for.' },
+  ],
+  ops: ['Prometheus', 'Grafana', 'Alertmanager', 'Blackbox probes', 'node_exporter', 'SMART checks', 'Docker', 'systemd', 'SELinux'],
+};

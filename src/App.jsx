@@ -9,6 +9,7 @@ import About from './components/About';
 import TechStack from './components/TechStack';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
+import Homelab from './components/Homelab';
 import Education from './components/Education';
 import Achievements from './components/Achievements';
 import Resume, { ResumeSection } from './components/Resume';
@@ -114,6 +115,7 @@ export default function App() {
             <Hero />
             <Projects />
             <Experience />
+            <Homelab />
             <About />
             <TechStack />
             <Achievements />

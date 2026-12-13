@@ -1,0 +1,101 @@
+{
+ "generated_at": 1797161956,
+ "monitoring_since": 1797161706.0,
+ "hardware": {
+  "cpu": "Intel Pentium G3220",
+  "cores": 2,
+  "ram_gb": 7.7,
+  "disks": [
+   {
+    "kind": "SSD",
+    "size_gb": 256
+   },
+   {
+    "kind": "HDD",
+    "size_gb": 1000
+   },
+   {
+    "kind": "SSD",
+    "size_gb": 256
+   }
+  ],
+  "storage_tb": 1.51,
+  "os": "Fedora Linux"
+ },
+ "uptime_days": 14.0,
+ "longest_uptime_days": 58.2,
+ "cpu_pct_now": 12.5,
+ "cpu_pct_24h": 12.5,
+ "mem_used_pct": 31.5,
+ "disk_used_pct": 19.9,
+ "cpu_temp_c": 37.0,
+ "net_gb_24h": 0.03,
+ "smart_healthy": 1.0,
+ "workloads": {
+  "services": 9,
+  "containers": 8,
+  "scheduled_jobs": 10
+ },
+ "backups": {
+  "latest_age_min": 4,
+  "snapshots_retained": 373
+ },
+ "services": [
+  {
+   "name": "AI assistant backend (production)",
+   "kind": "production",
+   "availability_pct": 100.0,
+   "latency_ms": 15
+  },
+  {
+   "name": "AI assistant public edge",
+   "kind": "production",
+   "availability_pct": 100.0,
+   "latency_ms": 128
+  },
+  {
+   "name": "WhatsApp business agent",
+   "kind": "production",
+   "availability_pct": 100.0,
+   "latency_ms": 6
+  },
+  {
+   "name": "3D urban research API",
+   "kind": "research",
+   "availability_pct": 100.0,
+   "latency_ms": 6
+  },
+  {
+   "name": "File sharing",
+   "kind": "personal",
+   "availability_pct": 100.0,
+   "latency_ms": 3
+  },
+  {
+   "name": "Peer-to-peer file sync",
+   "kind": "personal",
+   "availability_pct": 100.0,
+   "latency_ms": 2
+  },
+  {
+   "name": "Personal voice assistant",
+   "kind": "personal",
+   "availability_pct": 100.0,
+   "latency_ms": 7
+  },
+  {
+   "name": "Self-hosted password vault",
+   "kind": "personal",
+   "availability_pct": 100.0,
+   "latency_ms": 23
+  }
+ ],
+ "series_24h": {
+  "cpu_pct": [
+   12.5
+  ],
+  "mem_pct": [
+   31.5
+  ]
+ }
+}
