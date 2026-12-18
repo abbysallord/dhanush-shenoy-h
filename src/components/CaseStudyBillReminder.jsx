@@ -28,8 +28,8 @@ export default function CaseStudyBillReminder() {
         <div className="terms-top">
           <a href="/" className="btn btn-line btn-sm"><FiArrowLeft aria-hidden="true" /> Back</a>
         </div>
-        <h1 className="sec-title terms-title">Case study: <em>Bill Reminder.</em></h1>
-        <p className="meta">Supabase security check &middot; fixes merged and live &middot; December 2026</p>
+        <h1 className="sec-title terms-title">Bill Reminder: <em>no data leaks found, two fixes shipped.</em></h1>
+        <p className="meta">An independent Supabase security review of an open-source bill and EMI reminder app &middot; December 2026</p>
 
         <div className="sample-note">
           <strong>Real project, shared with the maintainer&rsquo;s permission.</strong>{' '}
@@ -41,14 +41,14 @@ export default function CaseStudyBillReminder() {
           <section>
             <h2>At a glance</h2>
             <ul>
-              <li><strong>No data leaks.</strong> Households were properly isolated from each other.</li>
-              <li><strong>2 hardening fixes</strong>, merged and deployed to production the same day.</li>
-              <li><strong>Zero risk to users.</strong> Read-only, with two test accounts I created and deleted afterwards.</li>
+              <li><strong>Household isolation verified.</strong> No cross-household access found in testing.</li>
+              <li><strong>Two security fixes.</strong> Merged and deployed to production the same day.</li>
+              <li><strong>Non-disruptive testing.</strong> Read-only checks with two temporary test accounts, deleted afterwards.</li>
             </ul>
           </section>
 
           <section>
-            <h2>What I checked</h2>
+            <h2>What I verified</h2>
             <ul>
               {CHECKED.map((c) => <li key={c}>{c}</li>)}
             </ul>
@@ -79,7 +79,7 @@ export default function CaseStudyBillReminder() {
           <section>
             <h2>Building on Supabase?</h2>
             <p>
-              I&rsquo;ll check whether one user can see another&rsquo;s data, free, in 15 minutes. Email{' '}
+              I&rsquo;ll check whether one user can access another&rsquo;s data. Free, in 15 minutes. Email{' '}
               <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>. See a <a href="/sample-report">sample report</a>{' '}
               and the <a href="/terms">terms</a>.
             </p>
