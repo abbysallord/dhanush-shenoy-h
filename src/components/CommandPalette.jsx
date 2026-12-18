@@ -17,6 +17,7 @@ function buildItems(notify) {
     { id: 'l-github', group: 'Elsewhere', label: 'GitHub', hint: 'abbysallord', icon: FiExternalLink, run: () => open(PROFILE.github) },
     { id: 'l-linkedin', group: 'Elsewhere', label: 'LinkedIn', hint: 'in/dhanush-shenoy-h', icon: FiExternalLink, run: () => open(PROFILE.linkedin) },
     { id: 'l-blog', group: 'Elsewhere', label: 'Blog', hint: '/blog', icon: FiArrowRight, run: () => { window.location.href = '/blog'; } },
+    { id: 'l-case', group: 'Elsewhere', label: 'Case study: Bill Reminder', hint: 'Supabase security', icon: FiArrowRight, run: () => { window.location.href = '/case-studies/bill-reminder'; } },
     { id: 'l-now', group: 'Elsewhere', label: 'What I am doing now', hint: '/now', icon: FiArrowRight, run: () => { window.location.hash = '#/now'; } },
   ];
 }
