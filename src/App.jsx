@@ -17,6 +17,7 @@ import Contact from './components/Contact';
 import Now from './components/Now';
 import Terms from './components/Terms';
 import SampleReport from './components/SampleReport';
+import CaseStudyBillReminder from './components/CaseStudyBillReminder';
 import CommandPalette from './components/CommandPalette';
 import SectionRail from './components/SectionRail';
 
@@ -26,7 +27,7 @@ export default function App() {
 
   useEffect(() => {
     const onHash = () => {
-      if (['/terms', '/sample-report'].includes(window.location.pathname) && window.location.hash) {
+      if (['/terms', '/sample-report', '/case-studies/bill-reminder'].includes(window.location.pathname) && window.location.hash) {
         window.location.replace('/' + window.location.hash);
         return;
       }
@@ -39,12 +40,15 @@ export default function App() {
   const path = window.location.pathname.replace(/\/$/, '');
   const isTermsPage = path === '/terms';
   const isSampleReportPage = path === '/sample-report';
-  const isPathPage = isTermsPage || isSampleReportPage;
+  const isCaseStudyPage = path === '/case-studies/bill-reminder';
+  const isPathPage = isTermsPage || isSampleReportPage || isCaseStudyPage;
   const isNowPage = !isPathPage && hash === '#/now';
   const isResumePage = !isPathPage && hash === '#/resume';
   const isHome = !isNowPage && !isResumePage && !isPathPage;
 
-  const meta = isSampleReportPage
+  const meta = isCaseStudyPage
+    ? { title: "Case Study: Bill Reminder Security Check — Dhanush Shenoy H", desc: "A Supabase access-rule check of Bill Reminder, an open-source bill reminder app: what was tested, two low-severity findings, and the fixes merged and deployed by the maintainer.", url: "https://www.dshenoyh.in/case-studies/bill-reminder" }
+    : isSampleReportPage
     ? { title: "Sample Supabase Leak Report — Dhanush Shenoy H", desc: "A sample access-rule report on StudyBuddy, a deliberately leaky Supabase demo app: findings, evidence, fixes and re-test, exactly as a client receives it.", url: "https://www.dshenoyh.in/sample-report" }
     : isTermsPage
     ? { title: "Terms & Refund Policy — Dhanush Shenoy H", desc: "Terms and refund policy for fixed-price software work by Dhanush Shenoy H: scope, payment, refunds, confidentiality and liability.", url: "https://www.dshenoyh.in/terms" }
@@ -128,7 +132,9 @@ export default function App() {
       <CommandPalette open={paletteOpen} setOpen={setPaletteOpen} />
 
       <main id="main-content" tabIndex={-1}>
-        {isSampleReportPage ? (
+        {isCaseStudyPage ? (
+          <CaseStudyBillReminder />
+        ) : isSampleReportPage ? (
           <SampleReport />
         ) : isTermsPage ? (
           <Terms />
