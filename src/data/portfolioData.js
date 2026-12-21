@@ -73,7 +73,9 @@ export const PROJECTS = [
     id: '00',
     title: 'Shenoy',
     image: '/projects/shenoy.jpg',
-    subtitle: 'An AI assistant you message, or call',
+    subtitle: 'Voice and chat assistant',
+    summary: '“Remind me at nine to submit my assignment.” Say it on a call and Shenoy follows up in the chat you already use.',
+    users: '26 users · Dec 2026',
     problem:
       'Students live in their DMs, not in productivity apps. So Shenoy lives there too.',
     bullets: [
@@ -89,8 +91,10 @@ export const PROJECTS = [
   {
     id: '01',
     title: 'CheckDk',
+    package: '@checkdk/cli',
+    summary: 'I built the CLI and rules engine for this team project. It flags Docker and Kubernetes configuration errors before deployment.',
     image: '/projects/checkdk.jpg',
-    subtitle: 'Docker & Kubernetes config validator',
+    subtitle: 'Docker & Kubernetes validator',
     problem:
       'Broken Docker Compose and Kubernetes configs usually fail only at deploy time. CheckDk catches those mistakes before anything runs.',
     bullets: [
@@ -107,8 +111,10 @@ export const PROJECTS = [
   {
     id: '02',
     title: 'Oppy',
+    package: '@dshenoyh/oppy-cli',
+    summary: 'I built a terminal tool that collects internships and hackathons and ranks them against your résumé.',
     image: '/projects/oppy.jpg',
-    subtitle: 'Internship & hackathon finder for the terminal',
+    subtitle: 'Internship & hackathon finder',
     problem:
       'Paid internships and prize hackathons are scattered across many sites. Oppy collects them in one place and ranks them against your resume.',
     bullets: [
@@ -125,6 +131,7 @@ export const PROJECTS = [
   {
     id: '03',
     title: 'Kestrel',
+    summary: 'I built a research assistant that checks claims against source documents. For example, it can flag conflicting evidence in two reports.',
     image: '/projects/kestrel.jpg',
     subtitle: 'Multi-agent research assistant',
     problem:
@@ -249,7 +256,7 @@ export const LEADERSHIP = [
 export const STORY_STAGES = [
   { num: '01', title: 'Education', text: 'Second-year B.Tech CSE (AI) at Yenepoya School of Engineering & Technology, CGPA 9.05.' },
   { num: '02', title: 'Currently', text: 'Software Engineering Intern at NxtWave, building an AI website generator on AWS.' },
-  { num: '03', title: 'Looking for', text: 'Fixed-price backend and Supabase security fixes, done in writing. Also open to SDE internships.' },
+  { num: '03', title: 'Looking for', text: 'An interior design studio to pilot WhatsApp bookings.' },
 ];
 
 export const MILESTONES = [
@@ -357,7 +364,7 @@ export const HOMELAB = {
     { k: 'Network', v: 'No open inbound ports', note: 'public traffic arrives through outbound-only tunnels; admin over a private mesh VPN, SSH keys only' },
   ],
   workloads: [
-    { kind: 'Production', title: 'AI assistant backend', desc: 'The server behind Shenoy: 26 users message and call it. Hourly database snapshots, each integrity-checked before it is kept.' },
+    { kind: 'Production', title: 'AI assistant backend', desc: 'The server behind Shenoy handles messages and calls. Hourly database snapshots, each integrity-checked before it is kept.' },
     { kind: 'Production', title: 'WhatsApp business agent', desc: 'An AI agent that answers customers on WhatsApp for Anvaya.' },
     { kind: 'Personal', title: 'Voice assistant', desc: 'Speech-to-text and text-to-speech run locally on the 2-core CPU, no cloud audio.' },
     { kind: 'Research', title: 'Public-records crawler', desc: 'A multi-day crawl for a research project, throttled to 1 request per second and capped at 30% CPU so production never notices.' },

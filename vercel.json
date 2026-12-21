@@ -8,13 +8,65 @@
     }
   },
   "rewrites": [
-    { "source": "/blog", "destination": "/api/blog?path=/blog" },
-    { "source": "/blog/:path*", "destination": "/api/blog?path=/blog/:path*" },
-    { "source": "/terms", "destination": "/index.html" },
-    { "source": "/sample-report", "destination": "/index.html" },
-    { "source": "/case-studies/bill-reminder", "destination": "/index.html" }
+    {
+      "source": "/blog",
+      "destination": "/api/blog?path=/blog"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/api/blog?path=/blog/:path*"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    },
+    {
+      "source": "/sample-report",
+      "destination": "/sample-report.html"
+    },
+    {
+      "source": "/case-studies/bill-reminder",
+      "destination": "/case-studies/bill-reminder.html"
+    },
+    {
+      "source": "/now",
+      "destination": "/now.html"
+    },
+    {
+      "source": "/resume",
+      "destination": "/resume.html"
+    }
   ],
   "redirects": [
-    { "source": "/blog.html", "destination": "/blog", "permanent": true }
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/sample-report.html",
+      "destination": "/sample-report",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/bill-reminder.html",
+      "destination": "/case-studies/bill-reminder",
+      "permanent": true
+    },
+    {
+      "source": "/now.html",
+      "destination": "/now",
+      "permanent": true
+    },
+    {
+      "source": "/resume.html",
+      "destination": "/resume",
+      "permanent": true
+    }
   ]
 }

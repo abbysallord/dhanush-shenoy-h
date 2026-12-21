@@ -1,153 +1,103 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { FiCamera, FiGrid } from 'react-icons/fi';
+import { useClock } from '../hooks/useClock';
 import './Portrait.css';
 
-const SRC = '/portrait-cutout.png';
+function printPortrait(canvas, image) {
+  const width = canvas.clientWidth;
+  if (!width || !image.naturalWidth) return;
+  const size = Math.round(width * Math.min(3, Math.max(2, window.devicePixelRatio)));
+  if (canvas.width !== size) canvas.width = canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  const paper = '#f7f3e9';
+  const ink = '#14141b';
+  const light = document.documentElement.dataset.theme === 'light';
+  const count = Math.max(96, Math.round(width / 3.65));
+  const sample = document.createElement('canvas');
+  sample.width = sample.height = count;
+  const sampler = sample.getContext('2d');
+  sampler.imageSmoothingQuality = 'high';
+  sampler.drawImage(image, 0, 0, count, count);
+  const pixels = sampler.getImageData(0, 0, count, count).data;
+  const cell = size / count;
 
-function sample(img, n) {
-  const c = document.createElement('canvas');
-  c.width = n;
-  c.height = n;
-  const ctx = c.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(img, 0, 0, n, n);
-  const { data } = ctx.getImageData(0, 0, n, n);
-  const cells = [];
-  for (let y = 0; y < n; y++) {
-    for (let x = 0; x < n; x++) {
-      const i = (y * n + x) * 4;
-      const a = data[i + 3] / 255;
-      if (a < 0.04) continue;
-      const l = data[i] / 255;
-      const v = Math.pow(l, 0.9) * a * 1.05;
-      const floor = a > 0.55 ? 0.12 : 0;
-      cells.push({ x, y, v: Math.max(v, floor), ox: 0, oy: 0, h: 0 });
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = light ? paper : ink;
+  ctx.fillRect(0, 0, size, size);
+  ctx.fillStyle = light ? ink : paper;
+  ctx.beginPath();
+  for (let y = 0; y < count; y++) {
+    for (let x = 0; x < count; x++) {
+      const i = (y * count + x) * 4;
+      if (!pixels[i + 3]) continue;
+      const value = Math.min(1, Math.max(0, (pixels[i] - 16) / 225));
+      const coverage = light ? 1 - value : value;
+      const radius = cell * (Math.sqrt(coverage / Math.PI) + 0.11 * coverage ** 7);
+      const cx = (x + (y % 2 ? .75 : .25)) * cell;
+      const cy = (y + .5) * cell;
+      ctx.moveTo(cx + radius, cy);
+      ctx.arc(cx, cy, radius, 0, 2 * Math.PI);
     }
   }
-  return cells;
+  ctx.fill();
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.drawImage(image, 0, 0, size, size);
 }
 
 export default function Portrait() {
   const canvasRef = useRef(null);
+  const imageRef = useRef(null);
+  const [ink, setInk] = useState(64);
+  const previousInk = useRef(64);
+  const photo = ink === 0;
+  const adjustInk = (value) => {
+    if (value) previousInk.current = value;
+    setInk(value);
+  };
+  const { time } = useClock();
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const ctx = canvas.getContext('2d');
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const n = window.innerWidth < 640 ? 64 : 84;
-    let cells = [];
-    let size = 0;
-    let dpr = 1;
-    let colors = {};
-    let pointer = null;
-    let raf = 0;
-    let start = 0;
-    let alive = true;
-
-    const readColors = () => {
-      const cs = getComputedStyle(document.documentElement);
-      colors = { dot: cs.getPropertyValue('--dot').trim() || '#ece5d8', signal: '#2747ff' };
-    };
-
-    const resize = () => {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      size = canvas.clientWidth;
-      canvas.width = Math.round(size * dpr);
-      canvas.height = Math.round(size * dpr);
-    };
-
-    const draw = (t) => {
-      const cell = size / n;
-      const progress = reduce ? 1 : Math.min(1, (t - start) / 1400);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, size, size);
-      let moving = progress < 1;
-      const R = cell * 10;
-
-      for (const c of cells) {
-        const cx = c.x * cell + cell / 2;
-        const cy = c.y * cell + cell / 2;
-        let tx = 0;
-        let ty = 0;
-        let th = 0;
-        if (pointer) {
-          const dx = cx - pointer.x;
-          const dy = cy - pointer.y;
-          const d = Math.hypot(dx, dy);
-          if (d < R && d > 0.001) {
-            const f = Math.pow(1 - d / R, 2);
-            tx = (dx / d) * f * cell * 1.6;
-            ty = (dy / d) * f * cell * 1.6;
-            th = f;
-          }
-        }
-        c.ox += (tx - c.ox) * 0.18;
-        c.oy += (ty - c.oy) * 0.18;
-        c.h += (th - c.h) * 0.18;
-        if (Math.abs(tx - c.ox) > 0.05 || Math.abs(ty - c.oy) > 0.05 || Math.abs(th - c.h) > 0.01) moving = true;
-
-        const reveal = Math.min(1, Math.max(0, progress * 1.6 - (c.y / n) * 0.6));
-        const r = (cell / 2) * c.v * reveal * (1 + c.h * 0.35);
-        if (r < 0.3) continue;
-        ctx.fillStyle = c.h > 0.15 ? colors.signal : colors.dot;
-        ctx.beginPath();
-        ctx.arc(cx + c.ox, cy + c.oy, r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (moving && alive) raf = requestAnimationFrame(draw);
-      else raf = 0;
-    };
-
-    const kick = () => {
-      if (!raf && alive) raf = requestAnimationFrame(draw);
-    };
-
-    const onMove = (e) => {
-      if (reduce) return;
-      const rect = canvas.getBoundingClientRect();
-      pointer = { x: e.clientX - rect.left, y: e.clientY - rect.top };
-      kick();
-    };
-    const onLeave = () => { pointer = null; kick(); };
-    const onTheme = () => { readColors(); kick(); };
-
-    const img = new Image();
-    img.onload = () => {
-      if (!alive) return;
-      cells = sample(img, n);
-      readColors();
-      resize();
-      start = performance.now();
-      kick();
-    };
-    img.src = SRC;
-
-    const ro = new ResizeObserver(() => { resize(); kick(); });
-    ro.observe(canvas);
-    canvas.addEventListener('pointermove', onMove);
-    canvas.addEventListener('pointerleave', onLeave);
-    window.addEventListener('themechange', onTheme);
-
+    const image = imageRef.current;
+    const redraw = () => printPortrait(canvas, image);
+    const observer = new ResizeObserver(redraw);
+    observer.observe(canvas);
+    image.addEventListener('load', redraw);
+    window.addEventListener('themechange', redraw);
     return () => {
-      alive = false;
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      canvas.removeEventListener('pointermove', onMove);
-      canvas.removeEventListener('pointerleave', onLeave);
-      window.removeEventListener('themechange', onTheme);
+      observer.disconnect();
+      image.removeEventListener('load', redraw);
+      window.removeEventListener('themechange', redraw);
     };
   }, []);
 
+  const inspect = (event) => {
+    if (event.pointerType !== 'mouse' || photo) return;
+    const canvas = event.currentTarget;
+    const rect = canvas.getBoundingClientRect();
+    canvas.style.setProperty('--x', (event.clientX - rect.left) + 'px');
+    canvas.style.setProperty('--y', (event.clientY - rect.top) + 'px');
+  };
+
   return (
     <figure className="portrait">
-      <canvas
-        ref={canvasRef}
-        className="portrait-canvas"
-        role="img"
-        aria-label="Portrait of Dhanush Shenoy H, drawn as a halftone of dots"
-      />
-      <figcaption className="portrait-caption meta">
-        <span>Fig. 01</span>
-        <span>Self, in halftone</span>
-        <span className="portrait-hint" aria-hidden="true">Move your cursor</span>
+      <div className="portrait-print" data-photo={photo} onPointerMove={inspect}>
+        <div className="portrait-disc" aria-hidden="true" />
+        <img ref={imageRef} src="/portrait-cutout.webp" width="480" height="480" alt="Dhanush Shenoy H" fetchpriority="high" />
+        <div className="portrait-ink">
+          <canvas ref={canvasRef} className="portrait-canvas" style={{ opacity: ink / 100 }} aria-hidden="true" />
+        </div>
+      </div>
+      <figcaption className="portrait-caption">
+        <span><time suppressHydrationWarning>{time}</time> IST · Mangaluru<span className="portrait-country">, India</span></span>
+        <div className="portrait-controls">
+          <input type="range" min="0" max="100" step="2" aria-label="Halftone intensity"
+            aria-valuetext={ink + '%'} value={ink} onChange={event => adjustInk(event.target.valueAsNumber)} />
+          <button type="button" onClick={() => adjustInk(photo ? previousInk.current : 0)}>
+            {photo ? <FiGrid aria-hidden="true" /> : <FiCamera aria-hidden="true" />}
+            {photo ? 'Halftone' : 'Photo'}
+          </button>
+        </div>
       </figcaption>
     </figure>
   );

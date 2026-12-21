@@ -5,7 +5,13 @@ import { resolve } from 'node:path'
 import { createBlogHandler } from './server/blog-handler.js'
 
 export default defineConfig(({ mode, isSsrBuild }) => ({
-  build: isSsrBuild ? {} : {
+  ssr: { noExternal: ['react-helmet-async'] },
+  build: isSsrBuild ? {
+    copyPublicDir: false,
+    rollupOptions: {
+      input: { 'entry-server': resolve('src/blog/entry-server.jsx'), 'entry-static': resolve('src/entry-static.jsx') },
+    },
+  } : {
     rollupOptions: {
       input: { main: resolve('index.html'), blog: resolve('blog.html') },
     },

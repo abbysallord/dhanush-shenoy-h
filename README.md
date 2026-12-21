@@ -80,7 +80,7 @@ portfolio/
 | **Contact Form** | Formspree (serverless, no backend needed) |
 | **Fonts** | Bebas Neue · DM Sans · Space Mono (Google Fonts) |
 | **Styling** | Vanilla CSS — custom design tokens, no frameworks |
-| **Deployment** | GitHub Pages |
+| **Deployment** | Vercel |
 
 ---
 
@@ -126,7 +126,7 @@ Create a `.env` file in the project root:
 VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/YOUR_FORM_ID
 ```
 
-> **Getting a Formspree endpoint:** Go to [formspree.io](https://formspree.io), create a free form, and copy the endpoint URL. Without this, the contact form will silently fail.
+> **Getting a Formspree endpoint:** Go to [formspree.io](https://formspree.io), create a free form, and copy the endpoint URL. Without this, the form opens an email draft for the visitor to send.
 
 ---
 
@@ -140,21 +140,9 @@ npm run build
 npm run preview
 ```
 
-### Deploying to GitHub Pages
+### Vercel
 
-```bash
-# Install the gh-pages utility (one-time)
-npm install -D gh-pages
-
-# Add to package.json scripts:
-# "deploy": "gh-pages -d dist"
-
-npm run build && npm run deploy
-```
-
-> Make sure `vite.config.js` has `base: '/your-repo-name/'` set if serving from a subdirectory.
-
----
+The production build renders the homepage, case study, sample report, terms, now and résumé into static HTML. The blog uses the existing server function and its own article sitemap. Run `npm test` to build and verify both sets of routes. Use `npm run preview` to inspect the production output locally.
 
 ## `// customizing`
 

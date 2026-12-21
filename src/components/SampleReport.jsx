@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { FiArrowLeft } from 'react-icons/fi';
-import { PROFILE } from '../data/portfolioData';
 import './Terms.css';
 import './SampleReport.css';
 
@@ -41,17 +40,17 @@ export default function SampleReport() {
         <div className="sample-note">
           <strong>This is a sample, not a client.</strong> StudyBuddy is a deliberately leaky demo app I built
           on a local Supabase stack, with invented data (24 fake students). Every number below was measured on it
-          with the same kit and method a client gets. This is what you receive after a free check.
+          using the same tools I use for client work. This full example includes paid work.
         </div>
 
         <div className="terms-body">
           <section>
-            <h2>Scope</h2>
-            <p>
-              The app and its Supabase project, as agreed in writing. Read-only towards real users, using two test
-              accounts I created. Findings are confirmed by row counts and HTTP status codes; no user records or files
-              are opened or kept.
-            </p>
+            <h2>Free check</h2>
+            <p>With written permission, I spend 15 minutes on one agreed user flow using two test accounts. You get a short written summary. For example, in this demo, a logged-out visitor could read private messages.</p>
+          </section>
+          <section>
+            <h2>Paid example</h2>
+            <p>The rest of this report covers the wider demo, changes and re-test. For client work we agree on the scope and price first. Evidence uses counts and status codes without storing customer records or files.</p>
           </section>
 
           <section>
@@ -146,8 +145,7 @@ export default function SampleReport() {
             <p>
               For StudyBuddy the fix would be $300 fixed, done within 48 hours: migration SQL for every finding, the
               app changes, and a re-test with an updated report. Payment is due after the re-test passes.
-              Want this for your app? Email <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a> for a free
-              15-minute check. See <a href="/terms">terms and refunds</a>.
+              <a href="/#contact">Request a free 15-minute check</a>. See <a href="/terms">terms and refunds</a>.
             </p>
           </section>
         </div>

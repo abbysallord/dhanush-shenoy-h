@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
-const read = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+const read = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
 
 export function setTheme(next) {
   document.documentElement.dataset.theme = next;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#ECE5D8' : '#100F0D');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#F7F4ED' : '#101011');
   try { localStorage.setItem('theme', next); } catch { /* storage unavailable */ }
   window.dispatchEvent(new CustomEvent('themechange', { detail: next }));
 }
@@ -14,9 +14,10 @@ export function toggleTheme() {
 }
 
 export function useTheme() {
-  const [theme, set] = useState(read);
+  const [theme, set] = useState('light');
   useEffect(() => {
     const on = () => set(read());
+    on();
     window.addEventListener('themechange', on);
     return () => window.removeEventListener('themechange', on);
   }, []);

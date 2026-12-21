@@ -13,7 +13,7 @@ export default function Terms() {
           <a href="/" className="btn btn-line btn-sm"><FiArrowLeft aria-hidden="true" /> Back</a>
         </div>
         <h1 className="sec-title terms-title">Terms <em>&amp; refunds.</em></h1>
-        <p className="meta">Last updated 13 December 2026</p>
+        <p className="meta">Last updated 21 December 2026</p>
 
         <div className="terms-body">
           <section>
@@ -38,7 +38,7 @@ export default function Terms() {
             <p>
               Before any work begins, we agree a written scope and a fixed price. Free initial checks
               happen only with your written consent. They are read-only, use two test accounts, and
-              report counts, not contents (see a <a href="/sample-report">sample report</a>). Findings stay private between us, and I do not keep your data.
+              report counts, not contents (see a <a href="/sample-report">sample report</a>). Findings stay private. I do not retain customer records or files. I delete working notes, including counts and status codes, after 30 days.
             </p>
           </section>
 

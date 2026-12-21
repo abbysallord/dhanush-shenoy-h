@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vite build --ssr src/blog/entry-server.jsx --outDir dist-server",
+    "build": "vite build && vite build --ssr --outDir dist-server && node scripts/prerender.mjs",
     "preview": "node server/preview.js",
     "resume": "node scripts/build-resume.mjs",
+    "test": "npm run build && node --test tests/*.test.js",
     "test:blog": "npm run build && node --test tests/blog.test.js",
     "studio:dev": "npm --prefix studio run dev",
     "studio:build": "npm --prefix studio run build"

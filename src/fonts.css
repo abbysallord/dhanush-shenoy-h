@@ -1,0 +1,32 @@
+@font-face {
+  font-family: 'Newsreader';
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./fonts/newsreader.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./fonts/newsreader-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/dmsans.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('./fonts/jetbrainsmono.woff2') format('woff2');
+}
+.logo-mark, .blog-logo-mark { flex: none; color: var(--brand-ink, #91acff); }
+[data-theme="light"] .logo-mark, [data-theme="light"] .blog-logo-mark { color: #153bba; }
+.logo-mark path, .blog-logo-mark path { transition: transform .42s cubic-bezier(.2,.8,.25,1), fill .25s; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.nav-logo, .blog-logo):is(:hover, :focus-visible) path:first-child { transform: translate(-1px, -1px); }
+  :is(.nav-logo, .blog-logo):is(:hover, :focus-visible) path:last-child { transform: translate(1px, 1px); fill: currentColor; }
+}

@@ -9,7 +9,7 @@ export function ResumeSection() {
       <div className="container">
         <SectionHead id="resume" label="Resume" title="Everything above." italic="On one page." />
         <div className="resume-band">
-          <a className="resume-sheet" href="#/resume" aria-label="View the resume online">
+          <a className="resume-sheet" href="/resume" aria-label="View the resume online">
             <img src="/resume-preview.png" alt="" width="595" height="842" loading="lazy" style={{ height: "auto" }} />
           </a>
           <div className="resume-band-copy">
@@ -19,7 +19,7 @@ export function ResumeSection() {
             <p className="meta">PDF · Updated {PROFILE.resumeUpdated}</p>
             <div className="resume-actions">
               <a href={PROFILE.resumeUrl} download className="btn btn-solid">Download resume <FiDownload aria-hidden="true" /></a>
-              <a href="#/resume" className="btn btn-line">View online <FiExternalLink aria-hidden="true" /></a>
+              <a href="/resume" className="btn btn-line">View online <FiExternalLink aria-hidden="true" /></a>
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function Resume() {
     <article className="resume-page">
       <div className="container">
         <div className="resume-top">
-          <a href="#/" className="btn btn-line btn-sm"><FiArrowLeft aria-hidden="true" /> Back</a>
+          <a href="/" className="btn btn-line btn-sm"><FiArrowLeft aria-hidden="true" /> Back</a>
           <div className="resume-actions">
             <a href={PROFILE.resumeUrl} target="_blank" rel="noreferrer" className="btn btn-line btn-sm"><FiExternalLink aria-hidden="true" /> Open PDF</a>
             <a href={PROFILE.resumeUrl} download className="btn btn-solid btn-sm"><FiDownload aria-hidden="true" /> Download</a>

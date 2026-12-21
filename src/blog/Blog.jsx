@@ -1,3 +1,4 @@
+import { toggleTheme } from '../lib/theme';
 import LogoMark from '../components/LogoMark';
 import { useEffect, useState } from 'react';
 import ArticleBody, { BlogImage } from './ArticleBody';
@@ -21,6 +22,7 @@ function PostCard({ post, config, featured = false }) {
 
 function Index({ posts, config }) {
   const [search, setSearch] = useState('');
+  const [topicsOpen, setTopicsOpen] = useState(false);
   const [tag, setTag] = useState('All');
   const tags = [...new Set(posts.flatMap(post => post.tags || []))].sort();
   const filtered = posts.filter(post =>
@@ -38,8 +40,13 @@ function Index({ posts, config }) {
       </header>
       {posts.length > 0 ? <>
         <div className="blog-tools">
-          <div className="blog-filters" aria-label="Filter articles by topic">
-            {['All', ...tags].map(item => <button key={item} type="button" aria-pressed={tag === item} onClick={() => setTag(item)}>{item}</button>)}
+          <div className="blog-topics">
+            <button type="button" className="blog-topics-toggle" aria-controls="blog-filters" aria-expanded={topicsOpen} onClick={() => setTopicsOpen(!topicsOpen)}>
+              Topics{tag !== 'All' && ` · ${tag}`} {topicsOpen ? '−' : '+'}
+            </button>
+            <div id="blog-filters" className="blog-filters" role="group" aria-label="Filter articles by topic">
+              {['All', ...tags].map(item => <button key={item} type="button" aria-pressed={tag === item} onClick={() => setTag(item)}>{item}</button>)}
+            </div>
           </div>
           <label className="blog-search"><span className="blog-sr-only">Search articles</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6" stroke="currentColor" strokeWidth="1.5" /><path d="m15 15 5 5" stroke="currentColor" strokeWidth="1.5" /></svg><input type="search" placeholder="Find a note…" value={search} onChange={event => setSearch(event.target.value)} /></label>
         </div>
@@ -111,12 +118,7 @@ function Preview({ config }) {
 }
 
 function ThemeToggle() {
-  function toggle() {
-    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch {}
-  }
-  return <button type="button" className="blog-theme" onClick={toggle} aria-label="Switch colour theme"><span className="blog-theme-dark">Daylight</span><span className="blog-theme-light">Night</span></button>;
+  return <button type="button" className="blog-theme" onClick={toggleTheme}><span className="blog-theme-dark">Daylight</span><span className="blog-theme-light">Night</span></button>;
 }
 
 export default function Blog({ data }) {
@@ -124,7 +126,7 @@ export default function Blog({ data }) {
   return (
     <div className="blog-shell">
       <a className="blog-skip" href="#blog-main">Skip to content</a>
-      <header className="blog-nav"><a className="blog-logo" href="/" aria-label="Dhanush Shenoy H — portfolio"><LogoMark className="blog-logo-mark" /><span className="blog-logo-name">Dhanush Shenoy H</span></a><nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog" aria-current="page">Blog</a><a href="/#/resume">Resume <span aria-hidden="true">↗</span></a><ThemeToggle /></nav></header>
+      <header className="blog-nav"><a className="blog-logo" href="/" aria-label="Dhanush Shenoy H — portfolio"><LogoMark className="blog-logo-mark" /><span className="blog-logo-name">Dhanush Shenoy H</span></a><nav aria-label="Main navigation"><a href="/">Portfolio</a><a href="/blog" aria-current="page">Blog</a><a href="/#services">Work with me <span aria-hidden="true">↗</span></a><ThemeToggle /></nav></header>
       <main id="blog-main" className="blog-main">
         {kind === 'index' && <Index posts={posts} config={config} />}
         {kind === 'article' && <><Article post={data.post} config={config} />{posts.length > 0 && <section className="blog-related" aria-labelledby="related-heading"><h2 id="related-heading">Keep reading</h2><div className="blog-posts">{posts.map(post => <PostCard key={post._id} post={post} config={config} />)}</div></section>}</>}

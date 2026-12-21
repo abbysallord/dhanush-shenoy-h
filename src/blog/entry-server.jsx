@@ -13,10 +13,11 @@ export function render(data) {
   const url = `${config.siteUrl}${post ? postPath(post) : '/blog'}`;
   const image = post && imageUrl(post.coverImage, config, 1200);
   const noindex = ['preview', 'notFound', 'error'].includes(kind);
-  const schema = post ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description, datePublished: post.publishedAt, dateModified: post._updatedAt || post.publishedAt, author: { '@type': 'Person', name: AUTHOR, url: config.siteUrl }, mainEntityOfPage: url, ...(image ? { image } : {}) } : null;
+  const schema = post ? { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: post.title, description, datePublished: post.publishedAt, dateModified: post._updatedAt || post.publishedAt, author: { '@type': 'Person', '@id': config.siteUrl + '/#person', name: AUTHOR, url: config.siteUrl + '/' }, mainEntityOfPage: url, ...(image ? { image } : {}) } : null;
   const head = `<title>${escapeHtml(title)}</title>
     <meta name="description" content="${escapeHtml(description)}" />
     ${noindex ? '<meta name="robots" content="noindex, nofollow" />' : `<link rel="canonical" href="${escapeHtml(url)}" />`}
+    <meta property="og:site_name" content="${escapeHtml(AUTHOR)}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:type" content="${post ? 'article' : 'website'}" />

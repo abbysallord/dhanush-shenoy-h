@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { FiArrowLeft } from 'react-icons/fi';
-import { PROFILE } from '../data/portfolioData';
+import { track } from '@vercel/analytics';
 import './Terms.css';
 import './SampleReport.css';
 
@@ -28,7 +28,7 @@ export default function CaseStudyBillReminder() {
         <div className="terms-top">
           <a href="/" className="btn btn-line btn-sm"><FiArrowLeft aria-hidden="true" /> Back</a>
         </div>
-        <h1 className="sec-title terms-title">Bill Reminder: <em>no data leaks found, two fixes shipped.</em></h1>
+        <h1 className="sec-title terms-title">Bill Reminder: <em>two fixes shipped.</em></h1>
         <p className="meta">An independent Supabase security review of an open-source bill and EMI reminder app &middot; December 2026</p>
 
         <div className="sample-note">
@@ -42,7 +42,7 @@ export default function CaseStudyBillReminder() {
             <h2>At a glance</h2>
             <ul>
               <li><strong>Household isolation verified.</strong> No cross-household access found in testing.</li>
-              <li><strong>Two security fixes.</strong> Merged and deployed to production the same day.</li>
+              <li><strong>Two low-severity fixes.</strong> Merged and deployed to production the same day.</li>
               <li><strong>Non-disruptive testing.</strong> Read-only checks with two temporary test accounts, deleted afterwards.</li>
             </ul>
           </section>
@@ -79,8 +79,7 @@ export default function CaseStudyBillReminder() {
           <section>
             <h2>Building on Supabase?</h2>
             <p>
-              I&rsquo;ll check whether one user can access another&rsquo;s data. Free, in 15 minutes. Email{' '}
-              <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>. See a <a href="/sample-report">sample report</a>{' '}
+              <a href="/#contact" onClick={() => track('Check link clicked', { placement: 'case study' })}>Request a free 15-minute check</a> of one user flow. See a <a href="/sample-report">sample report</a>{' '}
               and the <a href="/terms">terms</a>.
             </p>
           </section>

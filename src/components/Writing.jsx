@@ -1,56 +1,26 @@
-import { useRef } from 'react';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { FiArrowUpRight } from 'react-icons/fi';
+import SectionHead from './SectionHead';
 import './Writing.css';
 
-gsap.registerPlugin(ScrollTrigger);
+const posts = [
+  { slug: 'recursive-ai-agents-6x-cost', date: '14 Dec 2026', title: 'I expected recursive agents to win. The numbers said otherwise.' },
+  { slug: 'ycombinator-2027-winter-requests-for-startups-are-out', date: '29 Oct 2026', title: 'Y Combinator 2027 Winter: Requests for Startups are out!' },
+];
 
 export default function Writing() {
-  const containerRef = useRef(null);
-
-  useGSAP(() => {
-    gsap.fromTo('.writing-teaser', {
-      opacity: 0,
-      y: 30,
-    }, {
-      opacity: 1,
-      y: 0,
-      duration: 0.9,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: 'top 80%',
-      }
-    });
-  }, { scope: containerRef });
-
   return (
-    <section id="writing" className="section writing-section" ref={containerRef}>
+    <section id="writing" className="section" aria-labelledby="writing-title">
       <div className="container">
-        <div className="section-header">
-          <span className="label">10 — Writing</span>
-          <h2 className="section-title" style={{ marginTop: '1rem' }}>
-            Thoughts &<br /><em>Articles</em>
-          </h2>
-          <p className="projects-intro">
-            Writing down architectures, devlogs, and design post-mortems as a way to clarify thinking.
-          </p>
-        </div>
-
-        <div className="writing-teaser">
-          <div className="teaser-inner">
-            <span className="teaser-badge">DEVLOGS & ARCHITECTURE NOTES</span>
-            <h3 className="teaser-title">Technical Writing</h3>
-            <p className="teaser-desc">
-              I am planning to document agentic pipelines, local dev environments, database transaction lifecycle, 
-              and learnings from building products.
-            </p>
-            <div className="teaser-coming-soon">
-              <span className="dot-blink" />
-              <span className="coming-soon-text">Coming Soon</span>
-            </div>
-          </div>
+        <SectionHead id="writing" label="Writing" title="Notes on building." />
+        <div className="section-body">
+          {posts.map(({ slug, date, title }) => (
+            <a className="note-link" key={slug} href={`/blog/${slug}`}>
+              <span className="meta">{date}</span>
+              <span>{title}</span>
+              <FiArrowUpRight aria-hidden="true" />
+            </a>
+          ))}
+          <a className="arrow-link" href="/blog">Read all notes <FiArrowUpRight aria-hidden="true" /></a>
         </div>
       </div>
     </section>

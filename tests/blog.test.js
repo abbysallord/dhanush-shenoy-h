@@ -36,6 +36,7 @@ test('articles arrive as readable HTML with canonical and social metadata', asyn
   assert.match(res.body, /A real article body for readers without JavaScript/);
   assert.match(res.body, /https:\/\/www.dshenoyh.in\/blog\/testing-tools/);
   assert.match(res.body, /application\/ld\+json/);
+  assert.ok(res.body.includes('"@id":"https://www.dshenoyh.in/#person"'));
   assert.match(res.body, /id="section-heading"/);
   assert.doesNotMatch(res.body, /<!--blog-/);
   assert.doesNotMatch(res.body, /<script>alert\(1\)<\/script>/);

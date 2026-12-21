@@ -5,17 +5,12 @@
 }
 .about-text { grid-column: 2; display: grid; gap: 1.25rem; max-width: 58ch; }
 .about-text p {
-  font-family: var(--font-display); font-weight: 300;
+  font-family: var(--font-display); font-weight: 400;
   font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.5; color: var(--text-muted);
 }
 .about-text p:first-child { color: var(--text); }
-.spec { border-top: 1px solid var(--line); align-self: start; }
-.spec-row {
-  display: grid; grid-template-columns: 110px 1fr; gap: 1rem; align-items: baseline;
-  padding: 0.85rem 0; border-bottom: 1px solid var(--line);
-}
-.spec-row dd { font-size: 0.95rem; }
 @media (max-width: 1060px) {
   .about-body { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-text { grid-column: 1; }
 }
+.about-links { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; }

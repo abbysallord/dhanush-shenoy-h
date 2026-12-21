@@ -1,80 +1,81 @@
-import { useState } from 'react';
-import { FiArrowUpRight, FiGithub, FiLock, FiMinus, FiPlus } from 'react-icons/fi';
+import { useEffect, useRef, useState } from 'react';
+import { FiArrowRight, FiArrowUpRight, FiGitMerge, FiGithub } from 'react-icons/fi';
+import { track } from '@vercel/analytics';
 import SectionHead from './SectionHead';
-import { PROJECTS, PROFILE } from '../data/portfolioData';
+import { PROJECTS } from '../data/portfolioData';
 import './Projects.css';
 
-const host = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
-
-function Specimen({ project, index }) {
-  return (
-    <article className={`specimen ${index % 2 ? 'flip' : ''}`} aria-labelledby={`proj-${project.id}`}>
-      <div className="spec-copy">
-        <p className="spec-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
-        <p className="meta">{project.subtitle}</p>
-        <h3 className="spec-title" id={`proj-${project.id}`}>{project.title}</h3>
-        <p className="spec-problem">{project.problem}</p>
-        <ul className="spec-points">
-          {project.bullets.map((b) => <li key={b}>{b}</li>)}
-        </ul>
-        <ul className="chip-list spec-tags" aria-label="Built with">
-          {project.tags.map((t) => <li key={t} className="chip">{t}</li>)}
-        </ul>
-        <div className="spec-actions">
-          {project.live && (
-            <a className="btn btn-solid btn-sm" href={project.live} target="_blank" rel="noreferrer">
-              Live demo <FiArrowUpRight aria-hidden="true" /><span className="sr-only"> of {project.title}</span>
-            </a>
-          )}
-          {project.github ? (
-            <a className="btn btn-line btn-sm" href={project.github} target="_blank" rel="noreferrer">
-              <FiGithub aria-hidden="true" /> GitHub<span className="sr-only"> repository of {project.title}</span>
-            </a>
-          ) : (
-            <span className="meta spec-private"><FiLock aria-hidden="true" /> Private repo</span>
-          )}
-        </div>
-      </div>
-      <a className="spec-frame" href={project.live || project.github} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-        <span className="frame-bar meta">
-          <span className="frame-dots"><i /><i /><i /></span>
-          <span className="frame-url">{host(project.live || project.github)}</span>
-          <span className="frame-live">Live</span>
-        </span>
-        <img src={project.image} alt="" loading="lazy" width="1200" height="750" />
-      </a>
-    </article>
-  );
-}
-
 export default function Projects() {
-  const [showAll, setShowAll] = useState(false);
-  const featured = PROJECTS.filter((p) => p.featured);
-  const more = PROJECTS.filter((p) => !p.featured);
-  const list = showAll ? [...featured, ...more] : featured;
+  const [active, setActive] = useState(0);
+  const browser = useRef(null);
+  const tabs = useRef([]);
+  const delay = useRef();
+  useEffect(() => () => clearTimeout(delay.current), []);
+
+  const select = (index) => {
+    clearTimeout(delay.current);
+    setActive(index);
+  };
+
+  const navigate = (event, index) => {
+    const total = PROJECTS.length;
+    const next = {
+      ArrowDown: (index + 1) % total,
+      ArrowRight: (index + 1) % total,
+      ArrowUp: (index + total - 1) % total,
+      ArrowLeft: (index + total - 1) % total,
+      Home: 0,
+      End: total - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs.current[next].focus();
+  };
 
   return (
-    <section id="projects" className="section" aria-labelledby="projects-title">
+    <section id="projects" className="section products" aria-labelledby="projects-title">
       <div className="container">
-        <SectionHead
-          id="projects"
-          label="Projects"
-          title="Things I shipped."
-          italic="All of them live."
-          intro="Real users, real downloads, real deployments. Click through and try them."
-        />
-        <div className="specimens">
-          {list.map((p, i) => <Specimen key={p.id} project={p} index={i} />)}
+        <SectionHead id="projects" label="Projects" title="Selected" italic="work." />
+        <div className="project-browser" ref={browser}>
+          <div className="project-tabs" role="tablist" aria-label="Selected projects" style={{ '--active': active, '--count': PROJECTS.length }}>
+            {PROJECTS.map((p, i) => (
+              <button key={p.id} type="button" role="tab" id={'project-' + p.id}
+                aria-selected={i === active} aria-controls={'preview-' + p.id} tabIndex={i === active ? 0 : -1}
+                ref={node => { tabs.current[i] = node; }}
+                onPointerEnter={e => {
+                  if (e.pointerType === 'mouse' && !browser.current.querySelector(':focus-visible, .project-preview :focus')) {
+                    delay.current = setTimeout(() => select(i), 75);
+                  }
+                }}
+                onPointerLeave={() => clearTimeout(delay.current)}
+                onClick={() => select(i)} onFocus={() => select(i)} onKeyDown={e => navigate(e, i)}>
+                <span className="meta">{String(i + 1).padStart(2, '0')}</span>
+                <span>{p.title}<small>{p.subtitle}</small></span>
+                <FiArrowRight aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          {PROJECTS.map((p, i) => (
+            <div className="project-preview" key={p.id} role="tabpanel" id={'preview-' + p.id}
+              aria-labelledby={'project-' + p.id} hidden={active !== i}>
+              <a className="project-screen" href={p.live} tabIndex={-1} aria-label={'Visit ' + p.title}>
+                <img src={p.image} loading="lazy" width="1200" height="750" alt={p.title + ' interface'} />
+              </a>
+              <p>{p.summary}</p>
+              <div className="project-links">
+                <a className="arrow-link" href={p.live}>{p.package ? 'Website' : 'Try ' + p.title} <FiArrowUpRight aria-hidden="true" /></a>
+                {p.package && <a className="arrow-link" href={`https://www.npmjs.com/package/${p.package}`}>npm <FiArrowUpRight aria-hidden="true" /></a>}
+                {p.github && <a className="arrow-link" href={p.github}><FiGithub aria-hidden="true" /> GitHub</a>}
+                {p.users && <span className="meta">{p.users}</span>}
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="spec-more">
-          {more.length > 0 && (
-            <button type="button" className="btn btn-line" aria-expanded={showAll} onClick={() => setShowAll((v) => !v)}>
-              {showAll ? <FiMinus aria-hidden="true" /> : <FiPlus aria-hidden="true" />}
-              {showAll ? 'Fewer projects' : `${more.length} more project${more.length > 1 ? 's' : ''}`}
-            </button>
-          )}
-          <a href={PROFILE.github} target="_blank" rel="noreferrer" className="btn btn-line">
-            <FiGithub aria-hidden="true" /> Everything on GitHub
+        <div className="project-contribution">
+          <FiGitMerge aria-hidden="true" />
+          <p><strong>Bill Reminder</strong> I contributed two Supabase access fixes to this open-source app.</p>
+          <a className="arrow-link" href="/case-studies/bill-reminder" onClick={() => track('Case study opened', { placement: 'projects' })}>
+            Read the case study <FiArrowUpRight aria-hidden="true" />
           </a>
         </div>
       </div>

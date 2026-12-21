@@ -1,15 +1,17 @@
+import { useRef } from 'react';
+import ServerIllustration from './ServerIllustration';
 import SectionHead from './SectionHead';
 import { HOMELAB } from '../data/portfolioData';
 import stats from '../data/homelabStats.json';
 import './Experience.css';
 import './Homelab.css';
 
-const fmtDate = (s) => new Date(s * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtDate = (s) => new Date(s * 1000).toLocaleDateString('en-GB', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short', year: 'numeric' });
 const pct = (v, d = 0) => (v == null ? '–' : `${Number(v).toFixed(d)}%`);
 
 function availability() {
   const s = stats.services || [];
-  if (!s.length) return null;
+  if (!s.length || !stats.monitoring_since || stats.generated_at - stats.monitoring_since < 86400) return null;
   return s.reduce((a, x) => a + x.availability_pct, 0) / s.length;
 }
 
@@ -94,13 +96,47 @@ function Diagram() {
   );
 }
 
+function ServerDetails({ children }) {
+  const animation = useRef(null);
+
+  const toggle = (event) => {
+    const details = event.currentTarget.parentElement;
+    if (!details.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    event.preventDefault();
+
+    const opening = !details.open || details.hasAttribute('data-closing');
+    const height = details.getBoundingClientRect().height;
+    animation.current?.cancel();
+    details.open = true;
+    details.toggleAttribute('data-closing', !opening);
+    const target = opening ? details : event.currentTarget;
+    const end = target.getBoundingClientRect().height;
+    animation.current = details.animate([{ height: height + 'px' }, { height: end + 'px' }], {
+      duration: opening ? 520 : 400,
+      easing: 'cubic-bezier(.35, 0, .15, 1)',
+    });
+    animation.current.onfinish = () => {
+      details.open = opening;
+      details.removeAttribute('data-closing');
+      animation.current = null;
+    };
+  };
+
+  return (
+    <details className="hl-details">
+      <summary onClick={toggle}>Architecture and server stats</summary>
+      {children}
+    </details>
+  );
+}
+
 export default function Homelab() {
   const avail = availability();
   const w = stats.workloads || {};
   const disks = stats.hardware?.disks || [];
   const figures = [
-    { fig: stats.uptime_days != null ? Math.floor(stats.uptime_days) : '–', unit: 'days', label: 'Current uptime', note: `Longest run: ${Math.floor(stats.longest_uptime_days || 0)} days` },
-    { fig: avail != null ? avail.toFixed(avail === 100 ? 0 : 2) : '–', unit: '%', label: 'Health checks passed', note: `${(stats.services || []).length} services, probed every minute since ${fmtDate(stats.monitoring_since || stats.generated_at)}` },
+    { fig: stats.uptime_days != null ? Math.floor(stats.uptime_days) : '–', unit: 'days', label: 'Machine uptime', note: `Longest run: ${Math.floor(stats.longest_uptime_days || 0)} days` },
+    avail == null ? { fig: (stats.services || []).length, unit: '', label: 'Services monitored', note: 'Health probes every minute' } : { fig: avail.toFixed(avail === 100 ? 0 : 2), unit: '%', label: 'Health checks passed', note: `${(stats.services || []).length} services, probed every minute since ${fmtDate(stats.monitoring_since || stats.generated_at)}` },
     { fig: (w.services || 0) + (w.containers || 0), unit: '', label: 'Things running', note: `${w.services} services, ${w.containers} containers, ${w.scheduled_jobs} scheduled jobs` },
     { fig: stats.backups?.snapshots_retained ?? '–', unit: '', label: 'Backup snapshots', note: 'Hourly, integrity-checked, 30-day retention' },
   ];
@@ -108,75 +144,80 @@ export default function Homelab() {
   return (
     <section id="homelab" className="section" aria-labelledby="homelab-title">
       <div className="container">
-        <SectionHead
-          id="homelab"
-          label="Homelab"
-          title="A 2013 desktop."
-          italic="Running production."
-          intro="Shenoy's backend does not run on a cloud bill. It runs on a 2-core Pentium desktop at home, next to agents, crawlers and my own tools, monitored the way a real fleet is: metrics, health probes, disk checks, alerts to my phone."
-        />
+        <div className="hl-intro">
+          <SectionHead
+            id="homelab"
+            label="Homelab"
+            title="A 2013 desktop."
+            italic="Running production."
+            intro="Shenoy runs on a two-core Pentium at my home in Mangaluru. I monitor the machine with Prometheus, get alerts on my phone and verify every hourly backup."
+          />
+          <ServerIllustration />
+        </div>
+        <ServerDetails>
+          <p className="meta hl-stamp">Server snapshot · {fmtDate(stats.generated_at)}</p>
+          <ul className="hl-figs" aria-label="Server figures">
+            {figures.map((f) => (
+              <li key={f.label} className="hl-fig">
+                <p className="hl-num"><span>{f.fig}</span>{f.unit && <small>{f.unit}</small>}</p>
+                <p className="hl-label">{f.label}</p>
+                <p className="meta hl-note">{f.note}</p>
+              </li>
+            ))}
+          </ul>
 
-        <ul className="hl-figs" aria-label="Server figures">
-          {figures.map((f) => (
-            <li key={f.label} className="hl-fig">
-              <p className="hl-num"><span>{f.fig}</span>{f.unit && <small>{f.unit}</small>}</p>
-              <p className="hl-label">{f.label}</p>
-              <p className="meta hl-note">{f.note}</p>
-            </li>
-          ))}
-        </ul>
+          <div className="hl-grid">
+            <div>
+              <h3 className="meta hl-sub">Hardware</h3>
+              <dl className="hl-spec">
+                {HOMELAB.hardware.map((h) => (
+                  <div key={h.k} className="hl-spec-row">
+                    <dt className="meta">{h.k}</dt>
+                    <dd><b>{h.v}</b><span>{h.note}</span></dd>
+                  </div>
+                ))}
+              </dl>
 
-        <div className="hl-grid">
-          <div>
-            <h3 className="meta hl-sub">Hardware</h3>
-            <dl className="hl-spec">
-              {HOMELAB.hardware.map((h) => (
-                <div key={h.k} className="hl-spec-row">
-                  <dt className="meta">{h.k}</dt>
-                  <dd><b>{h.v}</b><span>{h.note}</span></dd>
-                </div>
-              ))}
-            </dl>
-
-            <h3 className="meta hl-sub">Right now</h3>
-            <ul className="hl-now">
-              <li><span className="meta">CPU, avg</span><b>{pct(stats.cpu_pct_24h)}</b></li>
-              <li><span className="meta">Memory used</span><b>{pct(stats.mem_used_pct)}</b></li>
-              <li><span className="meta">System disk</span><b>{pct(stats.disk_used_pct)}</b></li>
-              <li><span className="meta">CPU temp</span><b>{stats.cpu_temp_c != null ? `${stats.cpu_temp_c}°C` : '–'}</b></li>
-              <li><span className="meta">Drive health</span><b>{stats.smart_healthy === 1 ? `${disks.length}/${disks.length} pass` : 'check'}</b></li>
-            </ul>
-            <div className="hl-sparks">
-              <Spark values={stats.series_24h?.cpu_pct} label="CPU" />
-              <Spark values={stats.series_24h?.mem_pct} label="Memory" />
+              <h3 className="meta hl-sub">At capture</h3>
+              <ul className="hl-now">
+                <li><span className="meta">CPU usage</span><b>{pct(stats.cpu_pct_now)}</b></li>
+                <li><span className="meta">Memory used</span><b>{pct(stats.mem_used_pct)}</b></li>
+                <li><span className="meta">System disk</span><b>{pct(stats.disk_used_pct)}</b></li>
+                <li><span className="meta">CPU temp</span><b>{stats.cpu_temp_c != null ? `${stats.cpu_temp_c}°C` : '–'}</b></li>
+                <li><span className="meta">Drive health</span><b>{stats.smart_healthy === 1 ? `${disks.length}/${disks.length} pass` : 'check'}</b></li>
+              </ul>
+              <div className="hl-sparks">
+                <Spark values={stats.series_24h?.cpu_pct} label="CPU" />
+                <Spark values={stats.series_24h?.mem_pct} label="Memory" />
+              </div>
             </div>
+
+            <figure className="hl-diagram-wrap">
+              <Diagram />
+              <figcaption className="meta">How a request, a metric and a backup move through the box</figcaption>
+            </figure>
           </div>
 
-          <figure className="hl-diagram-wrap">
-            <Diagram />
-            <figcaption className="meta">How a request, a metric and a backup move through the box</figcaption>
-          </figure>
-        </div>
+          <h3 className="meta hl-sub hl-sub-wide">What it runs</h3>
+          <ol className="log log-compact">
+            {HOMELAB.workloads.map((x) => (
+              <li key={x.title} className="log-row">
+                <div className="log-when"><p className="meta log-type">{x.kind}</p></div>
+                <div className="log-body">
+                  <h4 className="log-title">{x.title}</h4>
+                  <p className="hl-desc">{x.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
 
-        <h3 className="meta hl-sub hl-sub-wide">What it runs</h3>
-        <ol className="log log-compact">
-          {HOMELAB.workloads.map((x) => (
-            <li key={x.title} className="log-row">
-              <div className="log-when"><p className="meta log-type">{x.kind}</p></div>
-              <div className="log-body">
-                <h4 className="log-title">{x.title}</h4>
-                <p className="hl-desc">{x.desc}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+          <div className="hl-foot">
+            <ul className="chip-list" aria-label="Operated with">
+              {HOMELAB.ops.map((t) => <li key={t} className="chip">{t}</li>)}
+            </ul>
 
-        <div className="hl-foot">
-          <ul className="chip-list" aria-label="Operated with">
-            {HOMELAB.ops.map((t) => <li key={t} className="chip">{t}</li>)}
-          </ul>
-          <p className="meta hl-stamp">Snapshot from the server&apos;s own collector · {fmtDate(stats.generated_at)}</p>
-        </div>
+          </div>
+        </ServerDetails>
       </div>
     </section>
   );
